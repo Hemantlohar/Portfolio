@@ -1,145 +1,190 @@
 export const portfolioData = {
   personal: {
     name: "Hemant",
+    fullName: "Hemant Panwar",
     tagline: "Hello, it's me",
-    heroTitle: "Software Developer",
-    secondaryTitle: "Graphic Designer, Software Developer & UI Designer",
-    shortBio: "An enthusiastic software developer currently shaping the future of software development by designing smooth user-interfaces that promote user interaction with information and data.",
-    detailedBio: "I specialize in building complex web applications, leading front-end teams, digital product design and developing visual design systems. I enjoy creating effortless user experiences and designing delightful digital products. The entire process of going from a concept to release and gathering users' feedback is what inspires me every day!\n\nI worked with numerous clients from all around the world, from early startups to well-established companies. I always seek new opportunities for collaboration on projects involving high-performance dashboards, modern design systems, or engaging web applications. Let's create something awesome together!",
+    heroTitle: "Full-Stack & AI Developer",
+    secondaryTitle: "Full-Stack Web Apps, Applied AI & Clean UI Engineering",
+    shortBio:
+      "MCA graduate and software developer building full-stack web applications and AI-powered products — from clean React & Next.js interfaces to FastAPI backends and ML pipelines.",
+    detailedBio:
+      "I focus on turning complex ideas into fast, usable software — combining modern frontend frameworks like React, Next.js, and TypeScript with Python, FastAPI, Supabase, and applied machine learning.\n\nAcross projects like Sitebot (an AI chatbot SaaS powered by Gemini and pgvector), GeoRock-AI (real-time geotechnical prediction with XGBoost & computer vision), and PhishNet-AI, I enjoy owning the full path from architecture and UI design to deployment. I'm open to software engineering roles, collaborations, and impactful product builds.",
     email: "hemantlohar005@gmail.com",
-    avatar: "/hemant.jpg",
+    avatar: "/hemant.jpeg",
     logo: "/logo.png",
-    resumeUrl: "https://drive.google.com/file/d/1G-lRbYx4Mn75Bh7Thuu45uSpYekT_pf3/view?usp=share_link"
+    // Tip: To self-host your CV permanently, put your PDF at public/resume.pdf and set resumeUrl: "/resume.pdf"
+    resumeUrl: "https://drive.google.com/file/d/16Us1Se4cbHFdvNBLU4JzBIlRtTETAdiG/view?usp=sharing"
   },
   socials: {
     dribbble: "https://dribbble.com/Hemant_panwar21",
     instagram: "https://www.instagram.com/hemant_lohar09/",
     github: "https://github.com/Hemantlohar",
-    linkedin: "https://linkedin.com"
+    linkedin: "https://www.linkedin.com/in/hemant-panwar-40195317a/"
   },
+  skills: [
+    {
+      category: "Frontend",
+      items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Responsive UI"]
+    },
+    {
+      category: "Backend & APIs",
+      items: ["Node.js", "Python", "FastAPI", "REST APIs", "Embeddable Widgets"]
+    },
+    {
+      category: "AI & Machine Learning",
+      items: ["Google Gemini API", "RAG / pgvector", "XGBoost", "Explainable AI (SHAP)", "Computer Vision"]
+    },
+    {
+      category: "Data & Tooling",
+      items: ["Supabase", "PostgreSQL", "Git & GitHub", "Vite", "Cloudflare Pages"]
+    },
+    {
+      category: "Design & Product",
+      items: ["UI/UX Design", "Wireframing", "Visual Hierarchy", "Interactive Prototyping"]
+    }
+  ],
   process: [
     {
       step: "01",
-      title: "Pre-Process",
-      items: ["Meetings", "Communication", "Details & Scope", "Requirement Discussion"]
+      title: "Discovery & Scope",
+      items: ["Problem Definition", "User Needs", "Feature Prioritization", "Success Criteria"]
     },
     {
       step: "02",
-      title: "Low Fidelity",
-      items: ["Wireframes", "Layout Template", "Initial Glance", "Structure Finalizing"]
+      title: "Architecture & UI",
+      items: ["System Design", "Data Modeling", "Wireframes & Flow", "Component Structure"]
     },
     {
       step: "03",
-      title: "Design & UI",
-      items: ["Visual Identity", "UI Components", "Interactive Prototype", "Design System"]
+      title: "Full-Stack Build",
+      items: ["React / Next.js UI", "Backend APIs", "Auth & Database", "Clean Modular Code"]
     },
     {
       step: "04",
-      title: "Development",
-      items: ["Modern Frontend", "Clean Architecture", "API Integration", "Responsive Layouts"]
+      title: "AI & Data Integration",
+      items: ["LLM / RAG Pipelines", "ML Model Serving", "Vector Search", "Explainable Outputs"]
     },
     {
       step: "05",
-      title: "Testing & QA",
-      items: ["Cross-browser QA", "Performance Tuning", "User Feedback", "Final Polish"]
+      title: "Testing & Optimization",
+      items: ["Edge-Case QA", "Responsive Audits", "Performance Tuning", "Accessibility Checks"]
     },
     {
       step: "06",
-      title: "Launch & Delivery",
-      items: ["Production Deploy", "Documentation", "Asset Delivery", "Support & Maintenance"]
+      title: "Deploy & Iterate",
+      items: ["CI/CD Deployment", "Documentation", "Monitoring", "Continuous Polish"]
     }
   ],
   projects: [
     {
-      id: "project-1",
-      title: "Modern Portfolio & UI System",
+      id: "sitebot",
+      title: "Sitebot",
+      category: "AI / Full-Stack SaaS",
+      description:
+        "AI Chatbot SaaS built with Next.js 16, Google Gemini API, Supabase pgvector, and embeddable widget script for real-time customer support.",
+      tags: ["Next.js 16", "TypeScript", "Gemini API", "Supabase pgvector"],
+      link: "https://github.com/Hemantlohar/Sitebot"
+    },
+    {
+      id: "georock-ai",
+      title: "GeoRock-AI",
+      category: "AI / Machine Learning",
+      description:
+        "AI-powered rockfall prediction & geotechnical slope stability monitoring system for open-pit mines using XGBoost, Explainable AI (SHAP), Computer Vision, FastAPI, and React.",
+      tags: ["React", "FastAPI", "XGBoost", "Computer Vision"],
+      link: "https://github.com/Hemantlohar/GeoRock-AI"
+    },
+    {
+      id: "phishnet-ai",
+      title: "PhishNet-AI",
+      category: "Cybersecurity / Web",
+      description:
+        "Phishing detection and URL security analysis web interface built to help identify suspicious links and protect users from online threats.",
+      tags: ["HTML", "Cybersecurity", "AI", "Web App"],
+      link: "https://github.com/Hemantlohar/PhishNet-AI"
+    },
+    {
+      id: "zyra-travels",
+      title: "Zyra-Travels",
+      category: "Web Design",
+      description:
+        "Modern, responsive travel and destination showcase website crafted with clean layouts, visual hierarchy, and smooth CSS styling.",
+      tags: ["HTML", "CSS3", "Responsive Design", "UI/UX"],
+      link: "https://github.com/Hemantlohar/Zyra-Travels"
+    },
+    {
+      id: "portfolio",
+      title: "Developer Portfolio",
       category: "Frontend & UI Design",
-      description: "A fast, responsive personal portfolio built with React, Vite, and custom CSS animations showcasing clean design systems and effortless user experience.",
-      tags: ["React", "Vite", "Design Systems", "CSS3"],
-      link: "https://dribbble.com/Hemant_panwar21"
-    },
-    {
-      id: "project-2",
-      title: "Dashboard & Analytics App",
-      category: "Web Application",
-      description: "Interactive data visualization dashboard with intuitive filtering, real-time stats, and accessible dark/light interface layouts.",
-      tags: ["React", "JavaScript", "UI/UX", "Dashboard"],
-      link: "https://dribbble.com/Hemant_panwar21"
-    },
-    {
-      id: "project-3",
-      title: "Brand Identity & Visuals",
-      category: "Graphic Design",
-      description: "Comprehensive branding identity, typography systems, vector icons, and marketing assets tailored for digital platforms.",
-      tags: ["Figma", "Branding", "Graphic Design"],
-      link: "https://dribbble.com/Hemant_panwar21"
-    },
-    {
-      id: "project-4",
-      title: "Kisi Security Platform",
-      category: "UI Design",
-      description: "Enterprise access control and cloud security management interface designed for high-clarity operational workflows.",
-      tags: ["UI/UX", "Enterprise", "Web App"],
-      link: "https://dribbble.com/Hemant_panwar21"
-    },
-    {
-      id: "project-5",
-      title: "FBN Digital Banking",
-      category: "Product Design",
-      description: "Modern customer banking portal focused on seamless money transfers, account transparency, and mobile responsiveness.",
-      tags: ["Fintech", "Product Design", "Mobile-First"],
-      link: "https://dribbble.com/Hemant_panwar21"
-    },
-    {
-      id: "project-6",
-      title: "VizarHomes Real Estate",
-      category: "Web Platform",
-      description: "Interactive real estate discovery portal featuring curated property listings, virtual tours, and agent scheduling.",
-      tags: ["Web Design", "Real Estate", "Frontend"],
-      link: "https://dribbble.com/Hemant_panwar21"
+      description:
+        "Personal software developer & UI designer portfolio built with React, Vite, React Router, and a centralized data architecture.",
+      tags: ["React", "Vite", "CSS3", "UI/UX"],
+      link: "https://github.com/Hemantlohar"
     }
   ],
   career: [
     {
       institution: "Parul University",
-      qualification: "Master In Computer Application",
+      qualification: "Master of Computer Applications (MCA)",
       period: "Post-Graduated",
-      type: "education"
+      year: "",
+      type: "education",
+      highlight: "Focused on software engineering, full-stack web development, and applied AI systems."
     },
     {
       institution: "Royal College",
-      qualification: "BBA (Bachelor of Business Administration)",
+      qualification: "Bachelor of Business Administration (BBA)",
       period: "Graduated",
-      type: "education"
+      year: "",
+      type: "education",
+      highlight: "Built foundational skills in management, communication, and product thinking."
     },
     {
       institution: "SITM",
       qualification: "Diploma in Computer Application",
       period: "Completed",
-      type: "education"
+      year: "",
+      type: "education",
+      highlight: "Practical grounding in computer fundamentals, office systems, and application workflows."
     },
     {
       institution: "APS Petlawad",
       qualification: "Senior Secondary (12th)",
       period: "Completed",
-      type: "education"
+      year: "",
+      type: "education",
+      highlight: ""
     },
     {
       institution: "TSVPS",
       qualification: "Secondary School (10th)",
       period: "Completed",
-      type: "education"
+      year: "",
+      type: "education",
+      highlight: ""
     }
   ],
   about: {
-    tag: "about me",
-    headline: "Designing with passion for Problem Solving",
+    tag: "About Me",
+    headline: "Building thoughtful software with code, AI, and clean design.",
     storyParagraphs: [
-      "I've always been passionate about pixels and digital products, constantly learning and mastering modern web technologies. Beyond code and interfaces, I love casual sports like football and bowling with friends.",
-      "I'm grateful that my work allows me to collaborate with clients and teams worldwide. I actively share my journey, work-in-progress designs, and behind-the-scenes on Instagram.",
-      "Whether you're looking for clean frontend architecture, bespoke UI/UX designs, or an end-to-end digital product, I'd love to connect and bring your vision to life!"
+      "I'm Hemant Panwar, a software developer with an MCA from Parul University who enjoys bridging engineering depth with clean, intuitive interfaces. I like working on products where strong backend logic meets a calm, effortless user experience.",
+      "Most of my recent work centers on full-stack web applications and applied AI — from building Sitebot with Next.js, Gemini API, and Supabase pgvector to exploring predictive ML and computer vision with GeoRock-AI and web security with PhishNet-AI.",
+      "I care about writing maintainable code, shipping real projects on GitHub, and continuously sharpening both my engineering fundamentals and UI craft. If you're building something ambitious or hiring for a developer role, let's connect."
     ],
-    videoUrl: "https://uploads-ssl.webflow.com/5b32655069229148933e1636/5b33c8c5e43d9d10fd5aa416_mnnn-transcode.mp4",
-    videoPoster: "https://uploads-ssl.webflow.com/5b32655069229148933e1636/5b33c8c5e43d9d10fd5aa416_mnnn-poster-00001.jpg"
+    highlights: [
+      {
+        title: "Full-Stack Engineering",
+        desc: "End-to-end apps with React, Next.js, TypeScript, Node.js, and FastAPI."
+      },
+      {
+        title: "Applied AI & ML",
+        desc: "RAG chatbots, vector search, XGBoost models, SHAP explainability, and CV."
+      },
+      {
+        title: "Product & UI Craft",
+        desc: "Clean layouts, clear typography, accessibility, and responsive interfaces."
+      }
+    ]
   }
 };

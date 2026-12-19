@@ -9,16 +9,11 @@ import Career from './pages/Career';
 import About from './pages/About';
 import Contact from './pages/Contact';
 
-// Scroll to top on route change
 function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
   }, [pathname]);
 
   return null;
@@ -26,10 +21,10 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <div className="main-bod" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="site-shell">
       <ScrollToTop />
       <Navbar />
-      <main style={{ flex: 1, paddingTop: '75px' }}>
+      <main className="site-main">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
@@ -44,4 +39,3 @@ export default function App() {
     </div>
   );
 }
-

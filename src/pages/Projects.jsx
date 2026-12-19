@@ -5,42 +5,56 @@ export default function Projects() {
   const { projects, socials } = portfolioData;
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  // Derive unique categories
   const categories = ['All', ...new Set(projects.map((p) => p.category))];
 
-  const filteredProjects = selectedCategory === 'All'
-    ? projects
-    : projects.filter((p) => p.category === selectedCategory);
+  const filteredProjects =
+    selectedCategory === 'All'
+      ? projects
+      : projects.filter((p) => p.category === selectedCategory);
 
   return (
-    <div className="fade-in" style={{ padding: '40px 0 80px 0' }}>
-      <div className="w-container">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '30px' }}>
+    <div className="fade-in page-section">
+      <div className="container">
+        <div className="page-header">
           <div>
-            <div className="skilld" style={{ marginBottom: '8px' }}>
-              <strong className="bold-text">Selected Portfolio</strong>
-            </div>
-            <h1 className="heading-2 name" style={{ margin: 0 }}>
-              Recent Projects <span className="vew">+</span>
+            <span className="eyebrow">Selected Portfolio</span>
+            <h1 className="section-heading">
+              Recent Projects <span className="accent-mark">+</span>
             </h1>
           </div>
-          <div>
-            <a 
-              href={socials.dribbble} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="sroll-button ntreq ffe w-button"
+          <div className="page-header-actions">
+            <a
+              href={socials.dribbble}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-underline"
             >
-              MY DRIBBBLE
+              <span>My Dribbble</span>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94" />
+                <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32" />
+                <path d="M8.56 2.75c4.37 6 6 9.42 8 17.72" />
+              </svg>
             </a>
           </div>
         </div>
 
-        {/* Category Filters */}
-        <div className="filter-container">
+        <div className="filter-bar" role="group" aria-label="Filter projects by category">
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
               className={`filter-btn ${selectedCategory === cat ? 'active' : ''}`}
               onClick={() => setSelectedCategory(cat)}
             >
@@ -49,33 +63,33 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* Projects Grid */}
-        <div className="project-card-grid">
+        <div className="projects-grid">
           {filteredProjects.map((project) => (
-            <div key={project.id} className="custom-project-card">
+            <article key={project.id} className="project-card">
               <div>
-                <span className="project-category-badge">{project.category}</span>
-                <h3 className="project-card-title">{project.title}</h3>
-                <p className="project-card-desc">{project.description}</p>
+                <span className="project-category">{project.category}</span>
+                <h2 className="project-title">{project.title}</h2>
+                <p className="project-desc">{project.description}</p>
                 <div className="project-tags">
-                  {project.tags.map((tag, idx) => (
-                    <span key={idx} className="project-tag">{tag}</span>
+                  {project.tags.map((tag) => (
+                    <span key={tag} className="project-tag">
+                      {tag}
+                    </span>
                   ))}
                 </div>
               </div>
-              <a 
-                href={project.link} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="project-link-btn"
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-link"
               >
                 Explore Project →
               </a>
-            </div>
+            </article>
           ))}
         </div>
       </div>
     </div>
   );
 }
-
