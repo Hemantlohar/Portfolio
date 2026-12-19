@@ -75,51 +75,122 @@ export const portfolioData = {
       items: ["CI/CD Deployment", "Documentation", "Monitoring", "Continuous Polish"]
     }
   ],
+  // Leave liveUrl or image empty when not available; cards fall back cleanly.
   projects: [
     {
       id: "sitebot",
       title: "Sitebot",
       category: "AI / Full-Stack SaaS",
+      filterCategories: ["AI & ML", "Full-Stack / Web"],
+      language: "TypeScript",
+      visibility: "Public",
       description:
         "AI Chatbot SaaS built with Next.js 16, Google Gemini API, Supabase pgvector, and embeddable widget script for real-time customer support.",
+      overview:
+        "Sitebot is a SaaS chatbot platform designed for websites that need quick, context-aware customer support. It pairs a Next.js 16 dashboard with Google Gemini and Supabase pgvector so site owners can ground replies in their own content and drop a lightweight chat widget straight onto any page.",
+      highlights: [
+        "Built with Next.js 16 and TypeScript for the dashboard and backend routes",
+        "Uses Google Gemini API with Supabase pgvector for retrieval-augmented responses",
+        "Includes an embeddable widget script for adding the assistant to external sites",
+        "Supports real-time customer Q&A without building a separate support backend"
+      ],
       tags: ["Next.js 16", "TypeScript", "Gemini API", "Supabase pgvector"],
+      githubUrl: "https://github.com/Hemantlohar/Sitebot",
+      liveUrl: "",
+      image: "",
       link: "https://github.com/Hemantlohar/Sitebot"
     },
     {
       id: "georock-ai",
       title: "GeoRock-AI",
       category: "AI / Machine Learning",
+      filterCategories: ["AI & ML", "Full-Stack / Web"],
+      language: "Python",
+      visibility: "Public",
       description:
         "AI-powered rockfall prediction & geotechnical slope stability monitoring system for open-pit mines using XGBoost, Explainable AI (SHAP), Computer Vision, FastAPI, and React.",
+      overview:
+        "GeoRock-AI explores predictive safety monitoring for open-pit mining by combining slope stability data, computer vision, and tabular ML models. A FastAPI backend serves XGBoost predictions with SHAP explanations so a React frontend can surface risk factors clearly instead of showing a black-box score.",
+      highlights: [
+        "Trains XGBoost models for rockfall risk and slope stability prediction",
+        "Integrates SHAP to make model predictions easier to inspect and explain",
+        "Combines computer vision workflows with a FastAPI prediction backend",
+        "Connects to a React interface for monitoring outputs and risk indicators"
+      ],
       tags: ["React", "FastAPI", "XGBoost", "Computer Vision"],
+      githubUrl: "https://github.com/Hemantlohar/GeoRock-AI",
+      liveUrl: "",
+      image: "",
       link: "https://github.com/Hemantlohar/GeoRock-AI"
     },
     {
       id: "phishnet-ai",
       title: "PhishNet-AI",
       category: "Cybersecurity / Web",
+      filterCategories: ["AI & ML", "Full-Stack / Web"],
+      language: "HTML",
+      visibility: "Public",
       description:
         "Phishing detection and URL security analysis web interface built to help identify suspicious links and protect users from online threats.",
+      overview:
+        "PhishNet-AI is a web interface focused on URL checking and phishing awareness. It gives users a straightforward way to inspect suspicious links before clicking them, keeping the experience simple enough to use without a security background.",
+      highlights: [
+        "Focused web interface for phishing detection and URL security checks",
+        "Designed to help users spot suspicious links quickly before opening them",
+        "Clean, lightweight HTML structure that stays fast and easy to navigate",
+        "Built around practical everyday threat awareness for non-technical users"
+      ],
       tags: ["HTML", "Cybersecurity", "AI", "Web App"],
+      githubUrl: "https://github.com/Hemantlohar/PhishNet-AI",
+      liveUrl: "",
+      image: "",
       link: "https://github.com/Hemantlohar/PhishNet-AI"
     },
     {
       id: "zyra-travels",
       title: "Zyra-Travels",
       category: "Web Design",
+      filterCategories: ["Web & UI"],
+      language: "HTML",
+      visibility: "Public",
       description:
         "Modern, responsive travel and destination showcase website crafted with clean layouts, visual hierarchy, and smooth CSS styling.",
+      overview:
+        "Zyra-Travels is a responsive travel and destination showcase website focused on layout, readability, and visual pacing. It explores how clear typography, spacing, and image-led sections can present travel content comfortably on both desktop and mobile screens.",
+      highlights: [
+        "Fully responsive destination showcase built with semantic HTML and CSS3",
+        "Emphasizes visual hierarchy, balanced spacing, and easy scanning",
+        "Adapts cleanly across desktop, tablet, and mobile screen sizes",
+        "Zero heavy framework overhead for quick initial load times"
+      ],
       tags: ["HTML", "CSS3", "Responsive Design", "UI/UX"],
+      githubUrl: "https://github.com/Hemantlohar/Zyra-Travels",
+      liveUrl: "",
+      image: "",
       link: "https://github.com/Hemantlohar/Zyra-Travels"
     },
     {
       id: "portfolio",
       title: "Developer Portfolio",
       category: "Frontend & UI Design",
+      filterCategories: ["Full-Stack / Web", "Web & UI"],
+      language: "JavaScript",
+      visibility: "Public",
       description:
         "Personal software developer & UI designer portfolio built with React, Vite, React Router, and a centralized data architecture.",
+      overview:
+        "My personal developer portfolio built with React, Vite, and React Router around a single centralized data file so projects, skills, and timeline entries stay easy to maintain. The design keeps things focused on high-contrast dark surfaces, clear typography, and fast static delivery.",
+      highlights: [
+        "Multi-page React + Vite setup with client-side routing via React Router",
+        "Centralized data config in portfolioData.js for quick content updates",
+        "Custom CSS design tokens and responsive layouts with zero UI library bloat",
+        "Configured for simple static deployment on Cloudflare Pages"
+      ],
       tags: ["React", "Vite", "CSS3", "UI/UX"],
-      link: "https://github.com/Hemantlohar"
+      githubUrl: "https://github.com/Hemantlohar/Portfolio",
+      liveUrl: "",
+      image: "",
+      link: "https://github.com/Hemantlohar/Portfolio"
     }
   ],
   career: [
