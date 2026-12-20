@@ -295,6 +295,10 @@ button {
   cursor: pointer;
 }
 
+.navbar-backdrop {
+  display: none;
+}
+
 .mobile-bar {
   display: block;
   width: 24px;
@@ -1646,10 +1650,22 @@ button {
     display: block;
   }
 
+  .navbar-backdrop {
+    display: block;
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    background-color: rgba(0, 0, 0, 0.65);
+  }
+
   .navbar-links {
     position: fixed;
     top: var(--nav-height);
     right: -100%;
+    z-index: 1001;
     width: 260px;
     height: calc(100vh - var(--nav-height));
     background-color: var(--bg-elevated);
@@ -1658,12 +1674,16 @@ button {
     align-items: flex-start;
     padding: 32px 24px;
     gap: 20px;
-    transition: right var(--transition-base);
+    overflow-y: auto;
+    visibility: hidden;
+    transition: right var(--transition-base), visibility 0s linear 300ms;
     box-shadow: -12px 0 36px rgba(0, 0, 0, 0.7);
   }
 
   .navbar-links.open {
     right: 0;
+    visibility: visible;
+    transition: right var(--transition-base), visibility 0s linear 0s;
   }
 
   .hero-grid,
