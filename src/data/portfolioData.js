@@ -11,14 +11,16 @@ export const portfolioData = {
       "I focus on turning complex ideas into fast, usable software — combining modern frontend frameworks like React, Next.js, and TypeScript with Python, FastAPI, Supabase, and applied machine learning.\n\nAcross projects like Sitebot (an AI chatbot SaaS powered by Gemini and pgvector), GeoRock-AI (real-time geotechnical prediction with XGBoost & computer vision), and PhishNet-AI, I enjoy owning the full path from architecture and UI design to deployment. I'm open to software engineering roles, collaborations, and impactful product builds.",
     email: "hemantlohar005@gmail.com",
     avatar: "/hemant.jpeg",
-    logo: "/logo.png",
+    logo: "/logo.webp",
     // Tip: To self-host your CV permanently, put your PDF at public/resume.pdf and set resumeUrl: "/resume.pdf"
     resumeUrl: "https://drive.google.com/file/d/16Us1Se4cbHFdvNBLU4JzBIlRtTETAdiG/view?usp=sharing"
   },
   socials: {
     instagram: "https://www.instagram.com/hemant_lohar09/",
     github: "https://github.com/Hemantlohar",
-    linkedin: "https://www.linkedin.com/in/hemant-panwar-270904hdr/"
+    linkedin: "https://www.linkedin.com/in/hemant-panwar-270904hdr/",
+    // x: "https://x.com/HemantLohar09"
+
   },
   skills: [
     {

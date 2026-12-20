@@ -89,6 +89,7 @@ export default function ProjectDetail() {
               src={project.image}
               alt={`${project.title} preview`}
               className="detail-hero-img"
+              decoding="async"
             />
           ) : (
             <div className="project-card-cover detail-cover">

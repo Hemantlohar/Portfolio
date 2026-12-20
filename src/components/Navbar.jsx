@@ -67,6 +67,9 @@ export default function Navbar() {
           <img
             src={portfolioData.personal.logo}
             alt={`${portfolioData.personal.name} Logo`}
+            width={92}
+            height={36}
+            decoding="async"
             className="navbar-logo-img"
           />
         </Link>

@@ -21,6 +21,7 @@ export default function ProjectCard({ project, headingLevel = 'h3' }) {
             alt=""
             className="project-card-img"
             loading="lazy"
+            decoding="async"
           />
         ) : (
           <div className="project-card-cover">
