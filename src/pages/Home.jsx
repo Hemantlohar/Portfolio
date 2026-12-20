@@ -3,10 +3,14 @@ import { Link } from 'react-router-dom';
 import { portfolioData } from '../data/portfolioData';
 import ProjectCard from '../components/ProjectCard';
 import { GitHubIcon } from '../components/Icons';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export default function Home() {
   const { personal, projects, socials, skills } = portfolioData;
   const featuredProjects = projects.slice(0, 3);
+  const skillsetReveal = useScrollReveal();
+  const skillsReveal = useScrollReveal();
+  const projectsReveal = useScrollReveal();
 
   return (
     <div className="fade-in">
@@ -45,7 +49,10 @@ export default function Home() {
       </section>
 
       {/* Skillset Section */}
-      <section className="container split-section">
+      <section
+        ref={skillsetReveal.ref}
+        className={`container split-section reveal ${skillsetReveal.isVisible ? 'is-visible' : ''}`}
+      >
         <div className="split-left">
           <span className="eyebrow">My Skillset</span>
           <h2 className="sub-heading">{personal.secondaryTitle}</h2>
@@ -65,7 +72,10 @@ export default function Home() {
       </section>
 
       {/* Tech Stack Section */}
-      <section className="section skills-section">
+      <section
+        ref={skillsReveal.ref}
+        className={`section skills-section reveal ${skillsReveal.isVisible ? 'is-visible' : ''}`}
+      >
         <div className="container">
           <div className="skills-header">
             <span className="eyebrow">Tech Stack</span>
@@ -91,7 +101,10 @@ export default function Home() {
       </section>
 
       {/* Featured Projects Section */}
-      <section className="section projects-section">
+      <section
+        ref={projectsReveal.ref}
+        className={`section projects-section reveal ${projectsReveal.isVisible ? 'is-visible' : ''}`}
+      >
         <div className="container">
           <div className="projects-header">
             <div>
