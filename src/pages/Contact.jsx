@@ -1,31 +1,122 @@
 import React, { useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const INITIAL_FORM = {
+  name: '',
+  email: '',
+  subject: '',
+  message: '',
+  company: ''
+};
+
+function validateForm(values) {
+  const errors = {};
+  if (values.name.trim().length < 2) {
+    errors.name = 'Please enter your name.';
+  }
+  if (!EMAIL_PATTERN.test(values.email.trim())) {
+    errors.email = 'Please enter a valid email address.';
+  }
+  if (values.subject.trim().length < 2) {
+    errors.subject = 'Please add a short subject.';
+  }
+  if (values.message.trim().length < 10) {
+    errors.message = 'Please write at least 10 characters.';
+  }
+  return errors;
+}
+
 export default function Contact() {
   const { personal, socials } = portfolioData;
+  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
-  const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState(INITIAL_FORM);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState('idle');
+  const [submitError, setSubmitError] = useState('');
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+    if (submitError) {
+      setSubmitError('');
+    }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const mailtoUrl = `mailto:${personal.email}?subject=${encodeURIComponent(
-      formData.subject || 'Project Inquiry'
-    )}&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    )}`;
-    window.location.href = mailtoUrl;
-    setSubmitted(true);
+  const handleReset = () => {
+    setFormData(INITIAL_FORM);
+    setErrors({});
+    setSubmitError('');
+    setStatus('idle');
   };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    // Silently accept if the hidden honeypot field is filled by a bot.
+    if (formData.company.trim()) {
+      setStatus('success');
+      return;
+    }
+
+    const nextErrors = validateForm(formData);
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    if (!accessKey) {
+      setStatus('error');
+      setSubmitError(
+        `The contact form isn't configured yet. Please email me directly at ${personal.email}.`
+      );
+      return;
+    }
+
+    setStatus('submitting');
+    setSubmitError('');
+
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: formData.subject.trim(),
+          message: formData.message.trim(),
+          from_name: formData.name.trim()
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Could not send message.');
+      }
+
+      setFormData(INITIAL_FORM);
+      setErrors({});
+      setStatus('success');
+    } catch (err) {
+      setStatus('error');
+      setSubmitError(
+        err.message ||
+          `Something went wrong while sending your message. Please email ${personal.email} directly.`
+      );
+    }
+  };
+
+  const isSubmitting = status === 'submitting';
 
   return (
     <div className="fade-in page-section">
@@ -103,12 +194,36 @@ export default function Contact() {
 
           <div className="contact-form-card">
             <h2 className="contact-form-title">Send a Quick Message</h2>
-            {submitted ? (
-              <div className="form-success">
-                Thank you! Your email client has been prepared. If it didn&apos;t open automatically, please write directly to <strong>{personal.email}</strong>.
+            {status === 'success' ? (
+              <div className="form-success" role="status">
+                <p style={{ margin: 0 }}>
+                  Thanks for reaching out! Your message has been sent and I&apos;ll get back to you soon.
+                </p>
+                <div className="form-success-actions">
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={handleReset}
+                  >
+                    Send Another Message
+                  </button>
+                </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit}>
+              <form onSubmit={handleSubmit} noValidate>
+                <div className="form-honeypot" aria-hidden="true">
+                  <label htmlFor="company">Company</label>
+                  <input
+                    type="text"
+                    id="company"
+                    name="company"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.company}
+                    onChange={handleChange}
+                  />
+                </div>
+
                 <div className="form-group">
                   <label className="form-label" htmlFor="name">
                     Your Name
@@ -117,12 +232,18 @@ export default function Contact() {
                     type="text"
                     id="name"
                     name="name"
-                    required
                     value={formData.name}
                     onChange={handleChange}
-                    className="form-input"
+                    className={`form-input ${errors.name ? 'form-input-error' : ''}`}
                     placeholder="John Doe"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'name-error' : undefined}
                   />
+                  {errors.name && (
+                    <span id="name-error" className="form-error-text">
+                      {errors.name}
+                    </span>
+                  )}
                 </div>
 
                 <div className="form-group">
@@ -133,12 +254,18 @@ export default function Contact() {
                     type="email"
                     id="email"
                     name="email"
-                    required
                     value={formData.email}
                     onChange={handleChange}
-                    className="form-input"
+                    className={`form-input ${errors.email ? 'form-input-error' : ''}`}
                     placeholder="john@example.com"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
                   />
+                  {errors.email && (
+                    <span id="email-error" className="form-error-text">
+                      {errors.email}
+                    </span>
+                  )}
                 </div>
 
                 <div className="form-group">
@@ -149,12 +276,18 @@ export default function Contact() {
                     type="text"
                     id="subject"
                     name="subject"
-                    required
                     value={formData.subject}
                     onChange={handleChange}
-                    className="form-input"
-                    placeholder="New Project / Consultation"
+                    className={`form-input ${errors.subject ? 'form-input-error' : ''}`}
+                    placeholder="New Project / Role Opportunity"
+                    aria-invalid={Boolean(errors.subject)}
+                    aria-describedby={errors.subject ? 'subject-error' : undefined}
                   />
+                  {errors.subject && (
+                    <span id="subject-error" className="form-error-text">
+                      {errors.subject}
+                    </span>
+                  )}
                 </div>
 
                 <div className="form-group">
@@ -164,16 +297,32 @@ export default function Contact() {
                   <textarea
                     id="message"
                     name="message"
-                    required
                     value={formData.message}
                     onChange={handleChange}
-                    className="form-textarea"
-                    placeholder="Tell me about your goals, timeline, or scope..."
+                    className={`form-textarea ${errors.message ? 'form-input-error' : ''}`}
+                    placeholder="Tell me about the role, project, or timeline..."
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? 'message-error' : undefined}
                   />
+                  {errors.message && (
+                    <span id="message-error" className="form-error-text">
+                      {errors.message}
+                    </span>
+                  )}
                 </div>
 
-                <button type="submit" className="btn btn-primary form-submit">
-                  Send Message
+                {status === 'error' && submitError && (
+                  <div className="form-alert-error" role="alert">
+                    {submitError}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="btn btn-primary form-submit"
+                >
+                  {isSubmitting ? 'Sending...' : 'Send Message'}
                 </button>
               </form>
             )}

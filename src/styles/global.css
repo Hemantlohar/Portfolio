@@ -1458,6 +1458,47 @@ button {
   margin-top: 8px;
 }
 
+.form-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.form-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-input-error {
+  border-color: #f87171;
+}
+
+.form-input-error:focus {
+  border-color: #f87171;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.16);
+}
+
+.form-error-text {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #fca5a5;
+}
+
+.form-alert-error {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background-color: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  border-radius: var(--radius-sm);
+  color: #fecaca;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .form-success {
   padding: 20px;
   background-color: var(--accent-soft);
@@ -1466,6 +1507,10 @@ button {
   color: var(--text-primary);
   font-size: 15px;
   line-height: 1.6;
+}
+
+.form-success-actions {
+  margin-top: 18px;
 }
 
 /* ==========================================================================
