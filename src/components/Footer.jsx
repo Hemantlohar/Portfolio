@@ -30,16 +30,6 @@ export default function Footer() {
               LinkedIn
             </a>
           )}
-          {socials.dribbble && (
-            <a
-              href={socials.dribbble}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-link"
-            >
-              Dribbble
-            </a>
-          )}
           {socials.instagram && (
             <a
               href={socials.instagram}

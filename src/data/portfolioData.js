@@ -16,7 +16,6 @@ export const portfolioData = {
     resumeUrl: "https://drive.google.com/file/d/16Us1Se4cbHFdvNBLU4JzBIlRtTETAdiG/view?usp=sharing"
   },
   socials: {
-    dribbble: "https://dribbble.com/Hemant_panwar21",
     instagram: "https://www.instagram.com/hemant_lohar09/",
     github: "https://github.com/Hemantlohar",
     linkedin: "https://www.linkedin.com/in/hemant-panwar-270904hdr/"

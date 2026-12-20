@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
 import ProjectCard from '../components/ProjectCard';
-import { DribbbleIcon, GitHubIcon } from '../components/Icons';
+import { GitHubIcon } from '../components/Icons';
 
 export default function Projects() {
   const { projects, socials } = portfolioData;
@@ -39,17 +39,6 @@ export default function Projects() {
               >
                 <span>GitHub</span>
                 <GitHubIcon size={18} />
-              </a>
-            )}
-            {socials.dribbble && (
-              <a
-                href={socials.dribbble}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-underline"
-              >
-                <span>Dribbble</span>
-                <DribbbleIcon size={18} />
               </a>
             )}
           </div>

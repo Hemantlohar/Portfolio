@@ -788,6 +788,227 @@ button {
 }
 
 /* ==========================================================================
+   Project Detail Page (/projects/:id)
+   ========================================================================== */
+.detail-not-found {
+  padding: var(--space-lg) 0;
+  max-width: 620px;
+}
+
+.detail-not-found-copy {
+  margin: 16px 0 28px;
+}
+
+.detail-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color var(--transition-fast), gap var(--transition-fast);
+}
+
+.detail-back-link:hover {
+  color: var(--accent);
+  gap: 12px;
+}
+
+.detail-header {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.detail-lead {
+  max-width: 720px;
+  margin-top: 18px;
+  font-size: 17px;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.detail-media {
+  margin: 36px 0 44px;
+  aspect-ratio: 16 / 9;
+  max-height: 460px;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-card);
+}
+
+.detail-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.detail-cover {
+  padding: 28px 36px;
+}
+
+.detail-cover-title {
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.75fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.detail-main {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.detail-section-title {
+  margin: 0 0 14px 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.detail-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.detail-highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.detail-highlight-item:last-child {
+  border-bottom: none;
+}
+
+.detail-highlight-item::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: 10px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.detail-meta-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+
+.detail-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.detail-meta-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.detail-meta-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.detail-meta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detail-meta-tags {
+  margin-bottom: 0;
+}
+
+.detail-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.detail-nav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 26px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition: border-color var(--transition-base), transform var(--transition-base), background-color var(--transition-base);
+}
+
+.detail-nav-card:hover {
+  border-color: var(--accent-border);
+  background-color: var(--bg-card-hover);
+  transform: translateY(-2px);
+}
+
+.detail-nav-card--next {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.detail-nav-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.detail-nav-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
    Process Page
    ========================================================================== */
 .process-grid {
@@ -1342,7 +1563,8 @@ button {
 
   .hero-grid,
   .split-section,
-  .about-grid {
+  .about-grid,
+  .detail-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1362,8 +1584,17 @@ button {
 @media (max-width: 680px) {
   .projects-grid,
   .process-grid,
-  .about-pillars {
+  .about-pillars,
+  .detail-nav {
     grid-template-columns: 1fr;
+  }
+
+  .detail-cover {
+    padding: 20px 24px;
+  }
+
+  .detail-meta-card {
+    padding: 22px 24px;
   }
 
   .section,

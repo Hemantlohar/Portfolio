@@ -87,16 +87,6 @@ export default function Contact() {
                     LinkedIn
                   </a>
                 )}
-                {socials.dribbble && (
-                  <a
-                    href={socials.dribbble}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="social-pill"
-                  >
-                    Dribbble
-                  </a>
-                )}
                 {socials.instagram && (
                   <a
                     href={socials.instagram}
