@@ -19,7 +19,7 @@ export const portfolioData = {
     dribbble: "https://dribbble.com/Hemant_panwar21",
     instagram: "https://www.instagram.com/hemant_lohar09/",
     github: "https://github.com/Hemantlohar",
-    linkedin: "https://www.linkedin.com/in/hemant-panwar-40195317a/"
+    linkedin: "https://www.linkedin.com/in/hemant-panwar-270904hdr/"
   },
   skills: [
     {
