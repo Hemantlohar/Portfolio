@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { portfolioData } from '../data/portfolioData';
+import ProjectCard from '../components/ProjectCard';
+import { DribbbleIcon, GitHubIcon } from '../components/Icons';
 
 export default function Home() {
   const { personal, projects, socials, skills } = portfolioData;
@@ -100,30 +102,28 @@ export default function Home() {
             </div>
 
             <div className="page-header-actions">
-              <a
-                href={socials.dribbble}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-underline"
-              >
-                <span>Dribbble</span>
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
+              {socials.github && (
+                <a
+                  href={socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-underline"
                 >
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94" />
-                  <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32" />
-                  <path d="M8.56 2.75c4.37 6 6 9.42 8 17.72" />
-                </svg>
-              </a>
+                  <span>GitHub</span>
+                  <GitHubIcon size={18} />
+                </a>
+              )}
+              {socials.dribbble && (
+                <a
+                  href={socials.dribbble}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-underline"
+                >
+                  <span>Dribbble</span>
+                  <DribbbleIcon size={18} />
+                </a>
+              )}
               <Link to="/projects" className="btn btn-secondary">
                 View All Projects
               </Link>
@@ -132,28 +132,7 @@ export default function Home() {
 
           <div className="projects-grid">
             {featuredProjects.map((project) => (
-              <article key={project.id} className="project-card">
-                <div>
-                  <span className="project-category">{project.category}</span>
-                  <h3 className="project-title">{project.title}</h3>
-                  <p className="project-desc">{project.description}</p>
-                  <div className="project-tags">
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="project-tag">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-link"
-                >
-                  View Details →
-                </a>
-              </article>
+              <ProjectCard key={project.id} project={project} headingLevel="h3" />
             ))}
           </div>
         </div>
