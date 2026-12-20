@@ -2,6 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { portfolioData } from '../data/portfolioData';
 import ProjectCard from '../components/ProjectCard';
+import ShadowWorldHero from '../components/ShadowWorldHero';
+import LiquidMetalSculpture from '../components/LiquidMetalSculpture';
+import SkillFlipCard from '../components/SkillFlipCard';
 import { GitHubIcon } from '../components/Icons';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
@@ -14,39 +17,8 @@ export default function Home() {
 
   return (
     <div className="fade-in">
-      {/* Hero Section */}
-      <section className="hero">
-        <div className="container hero-grid">
-          <div className="hero-content">
-            <div className="hero-watermark" aria-hidden="true">
-              Software <br />Developer
-            </div>
-            <div className="hero-tagline">{personal.tagline}</div>
-            <h1 className="hero-name">
-              {personal.name}<span className="accent-mark">.</span>
-            </h1>
-            <p className="body-copy hero-bio">{personal.shortBio}</p>
-            <div className="hero-actions">
-              <Link to="/projects" className="btn btn-underline">
-                Explore Work
-              </Link>
-              <Link to="/process" className="btn btn-secondary">
-                My Process
-              </Link>
-            </div>
-          </div>
-
-          <div className="hero-media">
-            <div className="hero-photo-frame">
-              <img
-                src={personal.avatar}
-                alt={personal.name}
-                className="hero-photo"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Living Architectural Shadow Hero */}
+      <ShadowWorldHero personal={personal} projects={projects} />
 
       {/* Skillset Section */}
       <section
@@ -77,24 +49,21 @@ export default function Home() {
         className={`section skills-section reveal ${skillsReveal.isVisible ? 'is-visible' : ''}`}
       >
         <div className="container">
-          <div className="skills-header">
-            <span className="eyebrow">Tech Stack</span>
-            <h2 className="section-heading">
-              Tools &amp; Technologies <span className="accent-mark">+</span>
-            </h2>
+          <div className="skills-editorial-top">
+            <div className="skills-header">
+              <span className="eyebrow">Tech Stack</span>
+              <h2 className="section-heading">
+                Tools &amp; Technologies <span className="accent-mark">+</span>
+              </h2>
+              <p className="body-copy skills-lead">
+                A focused stack across React &amp; Next.js interfaces, Python &amp; FastAPI backends, applied AI pipelines, and edge deployment.
+              </p>
+            </div>
+            <LiquidMetalSculpture />
           </div>
           <div className="skills-grid">
-            {skills.map((group) => (
-              <article key={group.category} className="skill-card">
-                <h3 className="skill-card-title">{group.category}</h3>
-                <div className="skill-pills">
-                  {group.items.map((item) => (
-                    <span key={item} className="skill-pill">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </article>
+            {skills.map((group, index) => (
+              <SkillFlipCard key={group.category} group={group} index={index} />
             ))}
           </div>
         </div>
