@@ -1337,6 +1337,14 @@ button {
   margin-bottom: 6px;
 }
 
+.email-box-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .email-box-link {
   font-size: 1.15rem;
   font-weight: 600;
@@ -1348,6 +1356,31 @@ button {
 .email-box-link:hover {
   color: var(--accent-hover);
   text-decoration: underline;
+}
+
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.copy-email-btn:hover,
+.copy-email-btn.copied {
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background-color: var(--accent-soft);
 }
 
 .contact-actions {
@@ -1511,6 +1544,33 @@ button {
 
 .form-success-actions {
   margin-top: 18px;
+}
+
+/* ==========================================================================
+   Not Found Page (404)
+   ========================================================================== */
+.not-found {
+  padding: var(--space-xl) var(--space-md);
+  max-width: 680px;
+}
+
+.not-found-code {
+  font-size: clamp(4.5rem, 12vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: rgba(95, 153, 255, 0.22);
+  margin-bottom: 12px;
+}
+
+.not-found-copy {
+  margin: 16px 0 32px;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
 /* ==========================================================================

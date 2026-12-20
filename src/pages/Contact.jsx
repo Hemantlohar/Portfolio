@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
+import { CheckIcon, CopyIcon } from '../components/Icons';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
@@ -36,6 +37,42 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [submitError, setSubmitError] = useState('');
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(personal.email);
+      } else {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = personal.email;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+
+      setCopied(true);
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -133,9 +170,20 @@ export default function Contact() {
 
             <div className="email-box">
               <span className="email-box-label">Direct Email</span>
-              <a href={`mailto:${personal.email}`} className="email-box-link">
-                {personal.email}
-              </a>
+              <div className="email-box-row">
+                <a href={`mailto:${personal.email}`} className="email-box-link">
+                  {personal.email}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className={`copy-email-btn ${copied ? 'copied' : ''}`}
+                  aria-label={copied ? 'Email address copied' : 'Copy email address'}
+                >
+                  {copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+                  <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
             </div>
 
             <div className="contact-actions">
