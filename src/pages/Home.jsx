@@ -7,8 +7,10 @@ import LiquidMetalSculpture from '../components/LiquidMetalSculpture';
 import SkillFlipCard from '../components/SkillFlipCard';
 import { GitHubIcon } from '../components/Icons';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export default function Home() {
+  useDocumentTitle();
   const { personal, projects, socials, skills } = portfolioData;
   const featuredProjects = projects.slice(0, 3);
   const skillsetReveal = useScrollReveal();

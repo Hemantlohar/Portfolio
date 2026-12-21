@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
 import { CheckIcon, CopyIcon } from '../components/Icons';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
@@ -30,6 +31,7 @@ function validateForm(values) {
 }
 
 export default function Contact() {
+  useDocumentTitle('Contact');
   const { personal, socials } = portfolioData;
   const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 

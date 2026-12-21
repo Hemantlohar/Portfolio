@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { portfolioData } from '../data/portfolioData';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export default function Process() {
+  useDocumentTitle('Process');
   const { process } = portfolioData;
 
   return (

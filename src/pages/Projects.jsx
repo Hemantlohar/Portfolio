@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
 import ProjectCard from '../components/ProjectCard';
 import { GitHubIcon } from '../components/Icons';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export default function Projects() {
+  useDocumentTitle('Projects');
   const { projects, socials } = portfolioData;
   const [selectedCategory, setSelectedCategory] = useState('All');
 

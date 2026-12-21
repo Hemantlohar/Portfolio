@@ -7,6 +7,7 @@ import {
   ExternalLinkIcon,
   GitHubIcon,
 } from '../components/Icons';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export default function ProjectDetail() {
   const { id } = useParams();
@@ -14,6 +15,7 @@ export default function ProjectDetail() {
 
   const projectIndex = projects.findIndex((p) => p.id === id);
   const project = projectIndex >= 0 ? projects[projectIndex] : null;
+  useDocumentTitle(project ? project.title : 'Project Not Found');
 
   if (!project) {
     return (

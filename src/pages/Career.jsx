@@ -1,7 +1,9 @@
 import React from 'react';
 import { portfolioData } from '../data/portfolioData';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export default function Career() {
+  useDocumentTitle('Career');
   const { career, personal } = portfolioData;
 
   return (
