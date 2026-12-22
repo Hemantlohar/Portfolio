@@ -365,14 +365,6 @@ button {
   transform: translate3d(-50%, 0, 0);
   pointer-events: none;
   will-change: transform, opacity;
-  -webkit-mask-image:
-    radial-gradient(ellipse 74% 84% at 50% 40%, #000 44%, transparent 96%),
-    linear-gradient(to bottom, #000 62%, transparent 99%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(ellipse 74% 84% at 50% 40%, #000 44%, transparent 96%),
-    linear-gradient(to bottom, #000 62%, transparent 99%);
-  mask-composite: intersect;
 }
 
 .shadow-portrait-img {
@@ -381,7 +373,6 @@ button {
   max-width: none;
   object-fit: contain;
   object-position: center bottom;
-  filter: grayscale(100%) sepia(20%) hue-rotate(184deg) saturate(160%) brightness(0.84) contrast(1.12);
   user-select: none;
 }
 
@@ -413,9 +404,7 @@ button {
 /* Synchronized subtle cast shadow radiating from the real hero name */
 .shadow-hero-name {
   font-size: clamp(3.9rem, 8.2vw, 6.4rem);
-  text-shadow:
-    calc(var(--lx) * -18px) calc(var(--ly) * -12px) 0 rgba(95, 153, 255, 0.09),
-    calc(var(--lx) * -38px) calc(var(--ly) * -24px) 36px rgba(95, 153, 255, 0.14);
+  text-shadow: 0 0 28px rgba(95, 153, 255, 0.14);
 }
 
 .shadow-labels {
@@ -467,31 +456,6 @@ button {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
-}
-
-.shadow-hint {
-  position: absolute;
-  bottom: 36px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-.shadow-hint-line {
-  width: 32px;
-  height: 1px;
-  background-color: var(--accent);
-  opacity: 0.7;
 }
 
 /* Compact mode for mobile & reduced motion */

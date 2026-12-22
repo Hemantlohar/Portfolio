@@ -21,7 +21,6 @@ export default function ShadowWorldHero({ personal, projects }) {
   const copyRef = useRef(null);
   const nameRef = useRef(null);
   const portraitRef = useRef(null);
-  const hintRef = useRef(null);
   const labelRefs = useRef([]);
 
   const stateRef = useRef({
@@ -112,7 +111,7 @@ export default function ShadowWorldHero({ personal, projects }) {
 
     const resizeCanvas = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const w = Math.max(1, Math.round(rect.width));
       const h = Math.max(1, Math.round(rect.height));
       if (w !== s.width || h !== s.height || dpr !== s.dpr) {
@@ -160,10 +159,6 @@ export default function ShadowWorldHero({ personal, projects }) {
         originRect: s.originRect,
       });
 
-      // Keep CSS typography shadows locked to the same imaginary light source.
-      sticky.style.setProperty('--lx', s.lightX.toFixed(3));
-      sticky.style.setProperty('--ly', s.lightY.toFixed(3));
-
       if (portraitRef.current) {
         const px = -s.lightX * 10;
         const py = -s.lightY * 7;
@@ -189,11 +184,6 @@ export default function ShadowWorldHero({ personal, projects }) {
           copyRef.current.style.opacity = copyFade.toFixed(3);
           copyRef.current.style.transform = `translate3d(0, ${copyLift.toFixed(1)}px, 0)`;
           copyRef.current.style.pointerEvents = copyFade > 0.25 ? 'auto' : 'none';
-        }
-
-        if (hintRef.current) {
-          const hintAlpha = 1 - clamp01(s.scrollProgress / 0.28);
-          hintRef.current.style.opacity = hintAlpha.toFixed(3);
         }
 
         for (let i = 0; i < anchors.length; i += 1) {
@@ -388,11 +378,6 @@ export default function ShadowWorldHero({ personal, projects }) {
                   <span className="shadow-world-cat">{project.category}</span>
                 </Link>
               ))}
-            </div>
-
-            <div ref={hintRef} className="shadow-hint" aria-hidden="true">
-              <span className="shadow-hint-line" />
-              <span>Move light · Scroll to separate</span>
             </div>
           </>
         )}

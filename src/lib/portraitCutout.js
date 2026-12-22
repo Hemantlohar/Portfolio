@@ -94,8 +94,14 @@ export function createPortraitCutout(src, maxWidth = 720) {
           enqueue(x, y - 1);
         }
 
-        // Apply transparency to flood-filled background and softly feather fringes.
+        // Bake the blue monochrome tint and soft vignette mask once so the
+        // browser never recomposites expensive CSS filters/masks per frame.
         for (let y = 0; y < h; y += 1) {
+          const yNorm = y / h;
+          const bRaw = Math.max(0, Math.min(1, (0.99 - yNorm) / 0.37));
+          const bottomMask = bRaw * bRaw * (3 - 2 * bRaw);
+          const ny = (yNorm - 0.40) / 0.56;
+
           for (let x = 0; x < w; x += 1) {
             const idx = y * w + x;
             const p = idx * 4;
@@ -104,6 +110,7 @@ export function createPortraitCutout(src, maxWidth = 720) {
               continue;
             }
 
+            let alpha = data[p + 3];
             const touchesBg =
               (x > 0 && removed[idx - 1]) ||
               (x < w - 1 && removed[idx + 1]) ||
@@ -111,16 +118,29 @@ export function createPortraitCutout(src, maxWidth = 720) {
               (y < h - 1 && removed[idx + w]);
 
             if (touchesBg) {
-              const r = data[p];
-              const g = data[p + 1];
-              const b = data[p + 2];
-              const lum = (r + g + b) / 3;
-              const sat = Math.max(r, g, b) - Math.min(r, g, b);
-              if (sat < 38 && lum > 155) {
-                const alphaFactor = Math.max(0, Math.min(1, (226 - lum) / 72));
-                data[p + 3] = Math.round(data[p + 3] * alphaFactor);
+              const r0 = data[p];
+              const g0 = data[p + 1];
+              const b0 = data[p + 2];
+              const lum0 = (r0 + g0 + b0) / 3;
+              const sat0 = Math.max(r0, g0, b0) - Math.min(r0, g0, b0);
+              if (sat0 < 38 && lum0 > 155) {
+                const alphaFactor = Math.max(0, Math.min(1, (226 - lum0) / 72));
+                alpha = Math.round(alpha * alphaFactor);
               }
             }
+
+            const nx = (x / w - 0.5) / 0.49;
+            const dist = Math.hypot(nx, ny);
+            const rRaw = Math.max(0, Math.min(1, (1.0 - dist) / 0.52));
+            const radialMask = rRaw * rRaw * (3 - 2 * rRaw);
+            alpha = Math.round(alpha * radialMask * bottomMask);
+
+            const lum = 0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2];
+            const graded = Math.max(0, Math.min(1, ((lum / 255 - 0.5) * 1.12 + 0.5) * 0.84));
+            data[p] = Math.round(graded * 0.72 * 255);
+            data[p + 1] = Math.round(graded * 0.86 * 255);
+            data[p + 2] = Math.round(Math.min(1, graded * 1.14) * 255);
+            data[p + 3] = alpha;
           }
         }
 

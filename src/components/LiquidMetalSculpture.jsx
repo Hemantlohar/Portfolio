@@ -123,10 +123,10 @@ const FRAGMENT_SHADER = `
     float hit = 0.0;
     vec3 p = ro;
 
-    for (int i = 0; i < 72; i++) {
+    for (int i = 0; i < 52; i++) {
       p = ro + rd * t;
       float d = mapSculpture(p);
-      if (d < 0.0016) {
+      if (d < 0.0022) {
         hit = 1.0;
         break;
       }
@@ -303,7 +303,7 @@ export default function LiquidMetalSculpture() {
 
     const resize = () => {
       const rect = wrap.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       const w = Math.max(1, Math.round(rect.width * dpr));
       const h = Math.max(1, Math.round(rect.height * dpr));
       if (canvas.width !== w || canvas.height !== h) {
