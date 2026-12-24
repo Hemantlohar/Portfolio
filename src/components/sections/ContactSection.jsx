@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { portfolioData } from '../data/portfolioData';
-import { CheckIcon, CopyIcon } from '../components/Icons';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { portfolioData } from '../../data/portfolioData';
+import { CheckIcon, CopyIcon } from '../Icons';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
@@ -10,7 +10,7 @@ const INITIAL_FORM = {
   email: '',
   subject: '',
   message: '',
-  company: ''
+  company: '',
 };
 
 function validateForm(values) {
@@ -30,10 +30,10 @@ function validateForm(values) {
   return errors;
 }
 
-export default function Contact() {
-  useDocumentTitle('Contact');
+export default function ContactSection() {
   const { personal, socials } = portfolioData;
   const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+  const reveal = useScrollReveal({ threshold: 0.02 });
 
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
@@ -125,7 +125,7 @@ export default function Contact() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Accept: 'application/json'
+          Accept: 'application/json',
         },
         body: JSON.stringify({
           access_key: accessKey,
@@ -133,8 +133,8 @@ export default function Contact() {
           email: formData.email.trim(),
           subject: formData.subject.trim(),
           message: formData.message.trim(),
-          from_name: formData.name.trim()
-        })
+          from_name: formData.name.trim(),
+        }),
       });
 
       const result = await response.json();
@@ -158,14 +158,19 @@ export default function Contact() {
   const isSubmitting = status === 'submitting';
 
   return (
-    <div className="fade-in page-section">
+    <section
+      id="contact"
+      ref={reveal.ref}
+      className={`section sp-section sp-section--bordered reveal ${reveal.isVisible ? 'is-visible' : ''}`}
+      aria-labelledby="contact-heading"
+    >
       <div className="container">
         <div className="contact-grid">
           <div>
             <span className="eyebrow">What&apos;s Next</span>
-            <h1 className="section-heading" style={{ marginBottom: '20px' }}>
+            <h2 id="contact-heading" className="section-heading" style={{ marginBottom: '20px' }}>
               Let&apos;s work together<span className="accent-mark">.</span>
-            </h1>
+            </h2>
             <p className="body-copy">
               Interested in hiring for a software engineering role, collaborating on a full-stack or AI product, or discussing a project idea? Feel free to drop me a message.
             </p>
@@ -243,7 +248,7 @@ export default function Contact() {
           </div>
 
           <div className="contact-form-card">
-            <h2 className="contact-form-title">Send a Quick Message</h2>
+            <h3 className="contact-form-title">Send a Quick Message</h3>
             {status === 'success' ? (
               <div className="form-success" role="status">
                 <p style={{ margin: 0 }}>
@@ -379,6 +384,6 @@ export default function Contact() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

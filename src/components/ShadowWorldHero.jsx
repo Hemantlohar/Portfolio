@@ -6,6 +6,7 @@ import {
   sampleNameArchitecture,
 } from '../lib/shadowArchitecture';
 import { createPortraitCutout } from '../lib/portraitCutout';
+import { scrollToSection } from '../lib/scrollToSection';
 
 const REST_LIGHT_X = -0.34;
 const REST_LIGHT_Y = -0.22;
@@ -178,7 +179,7 @@ export default function ShadowWorldHero({ personal, projects }) {
       }
 
       if (!s.isMobile && !s.reducedMotion) {
-        const copyFade = 1 - clamp01((s.scrollProgress - 0.08) / 0.42);
+        const copyFade = 1 - clamp01((s.scrollProgress - 0.04) / 0.28);
         const copyLift = -s.scrollProgress * 56;
         if (copyRef.current) {
           copyRef.current.style.opacity = copyFade.toFixed(3);
@@ -345,11 +346,27 @@ export default function ShadowWorldHero({ personal, projects }) {
             </h1>
             <p className="body-copy hero-bio">{personal.shortBio}</p>
             <div className="hero-actions">
-              <Link to="/projects" className="btn btn-underline">
+              <Link
+                to="/#projects"
+                className="btn btn-underline"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.history.replaceState(null, '', '/#projects');
+                  scrollToSection('projects');
+                }}
+              >
                 Explore Work
               </Link>
-              <Link to="/process" className="btn btn-secondary">
-                My Process
+              <Link
+                to="/#experience"
+                className="btn btn-secondary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.history.replaceState(null, '', '/#experience');
+                  scrollToSection('experience');
+                }}
+              >
+                Experience
               </Link>
             </div>
           </div>

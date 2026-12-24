@@ -28,7 +28,7 @@ export default function ProjectDetail() {
           <p className="body-copy detail-not-found-copy">
             This project link does not match any case study in the portfolio.
           </p>
-          <Link to="/projects" className="btn btn-secondary">
+          <Link to="/#projects" className="btn btn-secondary">
             <ArrowLeftIcon size={16} />
             <span>Back to Projects</span>
           </Link>
@@ -44,7 +44,7 @@ export default function ProjectDetail() {
   return (
     <div className="fade-in page-section">
       <div className="container">
-        <Link to="/projects" className="detail-back-link">
+        <Link to="/#projects" className="detail-back-link">
           <ArrowLeftIcon size={16} />
           <span>Back to Projects</span>
         </Link>

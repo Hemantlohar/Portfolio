@@ -1,20 +1,25 @@
 import React from 'react';
-import { portfolioData } from '../data/portfolioData';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { portfolioData } from '../../data/portfolioData';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
 
-export default function Career() {
-  useDocumentTitle('Career');
+export default function CareerSection() {
   const { career, personal } = portfolioData;
+  const reveal = useScrollReveal({ threshold: 0.02 });
 
   return (
-    <div className="fade-in page-section">
+    <section
+      id="career"
+      ref={reveal.ref}
+      className={`section sp-section sp-section--bordered reveal ${reveal.isVisible ? 'is-visible' : ''}`}
+      aria-labelledby="career-heading"
+    >
       <div className="container">
         <div className="page-header">
           <div>
             <span className="eyebrow">Academic &amp; Journey</span>
-            <h1 className="section-heading">
+            <h2 id="career-heading" className="section-heading">
               Career <span className="accent-mark">+</span>
-            </h1>
+            </h2>
           </div>
           <a
             href={personal.resumeUrl}
@@ -32,13 +37,16 @@ export default function Career() {
               <span className="timeline-dot" aria-hidden="true" />
               <article className="career-card">
                 <div className="timeline-meta">
-                  <p className="career-institution">{item.institution}</p>
+                  <p className="career-institution">
+                    {item.institution}
+                    {item.location ? ` · ${item.location}` : ''}
+                  </p>
                   <div className="timeline-badges">
                     {item.year && <span className="timeline-badge">{item.year}</span>}
                     <span className="timeline-badge">{item.period}</span>
                   </div>
                 </div>
-                <h2 className="career-role">{item.qualification}</h2>
+                <h3 className="career-role">{item.qualification}</h3>
                 {item.highlight && <p className="career-highlight">{item.highlight}</p>}
               </article>
             </div>
@@ -47,9 +55,9 @@ export default function Career() {
 
         <div className="cta-banner">
           <div>
-            <h2 className="cta-banner-title">
+            <h3 className="cta-banner-title">
               Interested in full work history or credentials?
-            </h2>
+            </h3>
             <p className="body-copy">
               Download my official CV or reach out via email for references and project walkthroughs.
             </p>
@@ -64,6 +72,6 @@ export default function Career() {
           </a>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -23,7 +23,7 @@ export default function NotFound() {
             <ArrowLeftIcon size={16} />
             <span>Back Home</span>
           </Link>
-          <Link to="/projects" className="btn btn-secondary">
+          <Link to="/#projects" className="btn btn-secondary">
             View Projects
           </Link>
         </div>

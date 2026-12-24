@@ -2,13 +2,14 @@ export const portfolioData = {
   personal: {
     name: "Hemant",
     fullName: "Hemant Panwar",
+    location: "Vadodara, Gujarat, India",
     tagline: "Hello, it's me",
     heroTitle: "Full-Stack & AI Developer",
     secondaryTitle: "Full-Stack Web Apps, Applied AI & Clean UI Engineering",
     shortBio:
-      "MCA graduate and software developer building full-stack web applications and AI-powered products — from clean React & Next.js interfaces to FastAPI backends and ML pipelines.",
+      "MCA student specializing in web development, cybersecurity, and AI-powered applications — building from React & Next.js interfaces to Java, Node.js, and FastAPI backends.",
     detailedBio:
-      "I focus on turning complex ideas into fast, usable software — combining modern frontend frameworks like React, Next.js, and TypeScript with Python, FastAPI, Supabase, and applied machine learning.\n\nAcross projects like Sitebot (an AI chatbot SaaS powered by Gemini and pgvector), GeoRock-AI (real-time geotechnical prediction with XGBoost & computer vision), and PhishNet-AI, I enjoy owning the full path from architecture and UI design to deployment. I'm open to software engineering roles, collaborations, and impactful product builds.",
+      "I focus on turning complex ideas into fast, usable software — combining modern frontend frameworks like React, Next.js, and TypeScript with Java, Node.js, Express.js, Python, FastAPI, Supabase, and applied machine learning.\n\nAcross projects like Sitebot (an AI chatbot platform built with Gemini, pgvector, and streaming chat), PhishNet-AI (a Java & SQL phishing email detection system), and GeoRock-AI, I enjoy owning the full path from architecture and UI design to deployment. Outside code, I serve as Community Manager & Event Organizer at GirlScript Summer of Code (GSSoC).",
     email: "hemantlohar005@gmail.com",
     avatar: "/hemant.jpeg",
     logo: "/logo.webp",
@@ -20,60 +21,62 @@ export const portfolioData = {
     github: "https://github.com/Hemantlohar",
     linkedin: "https://www.linkedin.com/in/hemant-panwar-270904hdr/",
     // x: "https://x.com/HemantLohar09"
-
   },
   skills: [
     {
+      category: "Languages",
+      items: ["Java", "JavaScript (ES6+)", "TypeScript", "Python", "C", "C++", "SQL"]
+    },
+    {
       category: "Frontend",
-      items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Responsive UI"]
+      items: ["React.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "Responsive UI"]
     },
     {
-      category: "Backend & APIs",
-      items: ["Node.js", "Python", "FastAPI", "REST APIs", "Embeddable Widgets"]
+      category: "Backend & Data",
+      items: ["Node.js", "Express.js", "FastAPI", "REST APIs", "PostgreSQL", "MySQL", "Supabase", "Upstash Redis"]
     },
     {
-      category: "AI & Machine Learning",
-      items: ["Google Gemini API", "RAG / pgvector", "XGBoost", "Explainable AI (SHAP)", "Computer Vision"]
+      category: "AI & Security",
+      items: ["Google Gemini", "RAG / pgvector", "XGBoost", "SHAP", "Computer Vision", "Auth & Access Control", "Cybersecurity"]
     },
     {
-      category: "Data & Tooling",
-      items: ["Supabase", "PostgreSQL", "Git & GitHub", "Vite", "Cloudflare Pages"]
-    },
-    {
-      category: "Design & Product",
-      items: ["UI/UX Design", "Wireframing", "Visual Hierarchy", "Interactive Prototyping"]
+      category: "Tools & Core CS",
+      items: ["Git & GitHub", "Postman", "Linux CLI", "VS Code", "DSA", "TCP/IP & OSI", "Cloudflare Pages"]
     }
   ],
-  process: [
+  experience: [
     {
-      step: "01",
-      title: "Discovery & Scope",
-      items: ["Problem Definition", "User Needs", "Feature Prioritization", "Success Criteria"]
+      id: "gssoc",
+      organization: "GirlScript Summer of Code (GSSoC)",
+      role: "Community Manager, Discord Manager & Event Organizer",
+      period: "2024 – Present",
+      location: "India",
+      type: "Open Source",
+      metrics: [
+        { value: "70,000+", label: "Developers & students engaged" },
+        { value: "6", label: "Open-source events organized" }
+      ],
+      highlights: [
+        "Served as Community Manager, Discord Manager, and Event Organizer for a national open-source developer community.",
+        "Managed and engaged over 70,000 developers and students, facilitating contributor onboarding and collaboration.",
+        "Organized and coordinated six open-source events focused on contributor engagement and community participation.",
+        "Collaborated closely with mentors, contributors, and organizing teams to coordinate smooth event execution."
+      ],
+      tags: ["Open Source", "Community", "Discord Management", "Event Coordination"]
+    }
+  ],
+  achievements: [
+    {
+      title: "Postman API Fundamentals Student Expert",
+      issuer: "Postman",
+      description:
+        "Earned the official Postman API Fundamentals Student Expert digital badge along with exclusive Postman community swag."
     },
     {
-      step: "02",
-      title: "Architecture & UI",
-      items: ["System Design", "Data Modeling", "Wireframes & Flow", "Component Structure"]
-    },
-    {
-      step: "03",
-      title: "Full-Stack Build",
-      items: ["React / Next.js UI", "Backend APIs", "Auth & Database", "Clean Modular Code"]
-    },
-    {
-      step: "04",
-      title: "AI & Data Integration",
-      items: ["LLM / RAG Pipelines", "ML Model Serving", "Vector Search", "Explainable Outputs"]
-    },
-    {
-      step: "05",
-      title: "Testing & Optimization",
-      items: ["Edge-Case QA", "Responsive Audits", "Performance Tuning", "Accessibility Checks"]
-    },
-    {
-      step: "06",
-      title: "Deploy & Iterate",
-      items: ["CI/CD Deployment", "Documentation", "Monitoring", "Continuous Polish"]
+      title: "GSSoC Appreciation & Recognition",
+      issuer: "GirlScript Summer of Code",
+      description:
+        "Awarded certificates, badges, and appreciation letters for open-source community contributions and event coordination."
     }
   ],
   // Leave liveUrl or image empty when not available; cards fall back cleanly.
@@ -86,20 +89,43 @@ export const portfolioData = {
       language: "TypeScript",
       visibility: "Public",
       description:
-        "AI Chatbot SaaS built with Next.js 16, Google Gemini API, Supabase pgvector, and embeddable widget script for real-time customer support.",
+        "AI website bot builder that crawls site content and creates embeddable customer-support chatbots powered by Next.js, TypeScript, Supabase pgvector, PostgreSQL, and Google Gemini.",
       overview:
-        "Sitebot is a SaaS chatbot platform designed for websites that need quick, context-aware customer support. It pairs a Next.js 16 dashboard with Google Gemini and Supabase pgvector so site owners can ground replies in their own content and drop a lightweight chat widget straight onto any page.",
+        "Sitebot is a full-stack AI chatbot platform that crawls website content and turns it into customizable customer-support assistants embeddable via a single script tag. It combines Google Gemini with Supabase pgvector for retrieval-augmented generation, backed by user authentication, database access controls, and streaming chat responses.",
       highlights: [
-        "Built with Next.js 16 and TypeScript for the dashboard and backend routes",
-        "Uses Google Gemini API with Supabase pgvector for retrieval-augmented responses",
-        "Includes an embeddable widget script for adding the assistant to external sites",
-        "Supports real-time customer Q&A without building a separate support backend"
+        "Built an AI chatbot platform that crawls website content into customizable embeddable support widgets via a script tag",
+        "Integrated Google Gemini and Supabase pgvector to retrieve relevant site context and generate grounded responses",
+        "Implemented user authentication, PostgreSQL database access controls, and streaming chat responses",
+        "End-to-end Next.js and TypeScript architecture for both dashboard management and real-time widget delivery"
       ],
-      tags: ["Next.js 16", "TypeScript", "Gemini API", "Supabase pgvector"],
+      tags: ["Next.js", "TypeScript", "Supabase", "pgvector", "PostgreSQL", "Gemini API"],
       githubUrl: "https://github.com/Hemantlohar/Sitebot",
       liveUrl: "",
       image: "",
       link: "https://github.com/Hemantlohar/Sitebot"
+    },
+    {
+      id: "phishnet-ai",
+      title: "PhishNet-AI",
+      category: "Cybersecurity / Full-Stack",
+      filterCategories: ["AI & ML", "Full-Stack / Web"],
+      language: "Java",
+      visibility: "Public",
+      description:
+        "AI-based phishing email detection system built with Java, SQL, HTML, CSS, and Bootstrap to analyze suspicious emails and report potential security threats.",
+      overview:
+        "PhishNet-AI is a phishing email analysis system designed to identify suspicious messages and flag potential security threats. It pairs Java-based backend logic, email validation, authentication, and SQL database integration with responsive analysis and threat-reporting interfaces.",
+      highlights: [
+        "Developed an email analysis system to identify phishing and suspicious messages using detection workflows",
+        "Implemented Java-based backend functionality, user authentication, email validation, and SQL database integration",
+        "Designed responsive threat-reporting and email-analysis interfaces using HTML, CSS, and Bootstrap",
+        "Coordinated technical implementation and project milestones across backend and frontend integration"
+      ],
+      tags: ["Java", "SQL", "HTML", "CSS", "Bootstrap", "Cybersecurity"],
+      githubUrl: "https://github.com/Hemantlohar/PhishNet-AI",
+      liveUrl: "",
+      image: "",
+      link: "https://github.com/Hemantlohar/PhishNet-AI"
     },
     {
       id: "georock-ai",
@@ -118,53 +144,30 @@ export const portfolioData = {
         "Combines computer vision workflows with a FastAPI prediction backend",
         "Connects to a React interface for monitoring outputs and risk indicators"
       ],
-      tags: ["React", "FastAPI", "XGBoost", "Computer Vision"],
+      tags: ["React", "FastAPI", "XGBoost", "SHAP", "Computer Vision"],
       githubUrl: "https://github.com/Hemantlohar/GeoRock-AI",
       liveUrl: "",
       image: "",
       link: "https://github.com/Hemantlohar/GeoRock-AI"
     },
     {
-      id: "phishnet-ai",
-      title: "PhishNet-AI",
-      category: "Cybersecurity / Web",
-      filterCategories: ["AI & ML", "Full-Stack / Web"],
-      language: "HTML",
-      visibility: "Public",
-      description:
-        "Phishing detection and URL security analysis web interface built to help identify suspicious links and protect users from online threats.",
-      overview:
-        "PhishNet-AI is a web interface focused on URL checking and phishing awareness. It gives users a straightforward way to inspect suspicious links before clicking them, keeping the experience simple enough to use without a security background.",
-      highlights: [
-        "Focused web interface for phishing detection and URL security checks",
-        "Designed to help users spot suspicious links quickly before opening them",
-        "Clean, lightweight HTML structure that stays fast and easy to navigate",
-        "Built around practical everyday threat awareness for non-technical users"
-      ],
-      tags: ["HTML", "Cybersecurity", "AI", "Web App"],
-      githubUrl: "https://github.com/Hemantlohar/PhishNet-AI",
-      liveUrl: "",
-      image: "",
-      link: "https://github.com/Hemantlohar/PhishNet-AI"
-    },
-    {
       id: "zyra-travels",
       title: "Zyra-Travels",
-      category: "Web Design",
-      filterCategories: ["Web & UI"],
-      language: "HTML",
+      category: "Full-Stack / Web Design",
+      filterCategories: ["Full-Stack / Web", "Web & UI"],
+      language: "JavaScript",
       visibility: "Public",
       description:
-        "Modern, responsive travel and destination showcase website crafted with clean layouts, visual hierarchy, and smooth CSS styling.",
+        "Responsive full-stack travel platform built with JavaScript, Node.js, Express.js, HTML, and CSS featuring interactive maps, destination exploration, and package browsing.",
       overview:
-        "Zyra-Travels is a responsive travel and destination showcase website focused on layout, readability, and visual pacing. It explores how clear typography, spacing, and image-led sections can present travel content comfortably on both desktop and mobile screens.",
+        "Zyra-Travels is a responsive travel platform built with a JavaScript frontend and a Node.js / Express.js backend. It lets users explore destinations through interactive maps and browse curated travel packages with clean visual pacing across desktop and mobile.",
       highlights: [
-        "Fully responsive destination showcase built with semantic HTML and CSS3",
-        "Emphasizes visual hierarchy, balanced spacing, and easy scanning",
-        "Adapts cleanly across desktop, tablet, and mobile screen sizes",
-        "Zero heavy framework overhead for quick initial load times"
+        "Developed a responsive travel website featuring destination exploration and travel package browsing",
+        "Implemented interactive destination viewing experiences using interactive maps",
+        "Built frontend and backend functionality using JavaScript, Node.js, and Express.js",
+        "Focused on clean visual hierarchy, readability, and smooth mobile responsiveness"
       ],
-      tags: ["HTML", "CSS3", "Responsive Design", "UI/UX"],
+      tags: ["JavaScript", "Node.js", "Express.js", "HTML", "CSS"],
       githubUrl: "https://github.com/Hemantlohar/Zyra-Travels",
       liveUrl: "",
       image: "",
@@ -178,18 +181,18 @@ export const portfolioData = {
       language: "JavaScript",
       visibility: "Public",
       description:
-        "Personal software developer & UI designer portfolio built with React, Vite, React Router, and a centralized data architecture.",
+        "Personal software developer portfolio built with React, Vite, React Router, custom Canvas 2D and WebGL1 visuals, and a centralized data architecture.",
       overview:
-        "My personal developer portfolio built with React, Vite, and React Router around a single centralized data file so projects, skills, and timeline entries stay easy to maintain. The design keeps things focused on high-contrast dark surfaces, clear typography, and fast static delivery.",
+        "My personal developer portfolio built with React, Vite, and React Router around a single centralized data file so projects, experience, skills, and education stay easy to maintain. Combines custom Canvas 2D shadow typography, a native WebGL1 liquid chrome shader, and fast static delivery on Cloudflare Pages.",
       highlights: [
-        "Multi-page React + Vite setup with client-side routing via React Router",
-        "Centralized data config in portfolioData.js for quick content updates",
-        "Custom CSS design tokens and responsive layouts with zero UI library bloat",
-        "Configured for simple static deployment on Cloudflare Pages"
+        "Hybrid single-page React + Vite layout with dedicated /projects/:id case-study pages",
+        "Custom sprite-cached Canvas 2D hero and native WebGL1 liquid chrome shader with zero 3D library bloat",
+        "Centralized data config in portfolioData.js with responsive CSS design tokens",
+        "Deployed statically on Cloudflare Pages with SEO metadata, sitemap, and SPA routing"
       ],
-      tags: ["React", "Vite", "CSS3", "UI/UX"],
+      tags: ["React", "Vite", "WebGL", "CSS3", "UI/UX"],
       githubUrl: "https://github.com/Hemantlohar/Portfolio",
-      liveUrl: "",
+      liveUrl: "https://hemantpanwar.pages.dev",
       image: "",
       link: "https://github.com/Hemantlohar/Portfolio"
     }
@@ -198,24 +201,27 @@ export const portfolioData = {
     {
       institution: "Parul University",
       qualification: "Master of Computer Applications (MCA)",
-      period: "Post-Graduated",
-      year: "",
+      period: "Pursuing",
+      year: "2025 – 2027",
+      location: "Vadodara, Gujarat, India",
       type: "education",
-      highlight: "Focused on software engineering, full-stack web development, and applied AI systems."
+      highlight: "CGPA: 7.81 — Focusing on web development, cybersecurity, networking, and applied AI systems."
     },
     {
-      institution: "Royal College",
+      institution: "Vikram University",
       qualification: "Bachelor of Business Administration (BBA)",
       period: "Graduated",
-      year: "",
+      year: "2022 – 2025",
+      location: "Ujjain, Madhya Pradesh, India",
       type: "education",
-      highlight: "Built foundational skills in management, communication, and product thinking."
+      highlight: "CGPA: 7.98 — Built strong foundations in management, communication, and product thinking."
     },
     {
       institution: "SITM",
       qualification: "Diploma in Computer Application",
       period: "Completed",
       year: "",
+      location: "",
       type: "education",
       highlight: "Practical grounding in computer fundamentals, office systems, and application workflows."
     },
@@ -224,6 +230,7 @@ export const portfolioData = {
       qualification: "Senior Secondary (12th)",
       period: "Completed",
       year: "",
+      location: "",
       type: "education",
       highlight: ""
     },
@@ -232,6 +239,7 @@ export const portfolioData = {
       qualification: "Secondary School (10th)",
       period: "Completed",
       year: "",
+      location: "",
       type: "education",
       highlight: ""
     }
@@ -240,22 +248,22 @@ export const portfolioData = {
     tag: "About Me",
     headline: "Building thoughtful software with code, AI, and clean design.",
     storyParagraphs: [
-      "I'm Hemant Panwar, a software developer with an MCA from Parul University who enjoys bridging engineering depth with clean, intuitive interfaces. I like working on products where strong backend logic meets a calm, effortless user experience.",
-      "Most of my recent work centers on full-stack web applications and applied AI — from building Sitebot with Next.js, Gemini API, and Supabase pgvector to exploring predictive ML and computer vision with GeoRock-AI and web security with PhishNet-AI.",
-      "I care about writing maintainable code, shipping real projects on GitHub, and continuously sharpening both my engineering fundamentals and UI craft. If you're building something ambitious or hiring for a developer role, let's connect."
+      "I'm Hemant Panwar, an MCA student at Parul University in Vadodara, India, specializing in full-stack web development, cybersecurity, and AI-powered applications. I enjoy pairing clean frontend craft with dependable Java, Node.js, and Python backends.",
+      "Most of my recent work spans applied AI and secure web systems — from building Sitebot (Next.js, Gemini, Supabase pgvector, streaming chat) to PhishNet-AI (Java & SQL phishing email detection), GeoRock-AI, and full-stack apps like Zyra-Travels.",
+      "Beyond shipping code, I actively support open source as Community Manager, Discord Manager, and Event Organizer at GirlScript Summer of Code (GSSoC), engaging 70,000+ developers and coordinating six community events."
     ],
     highlights: [
       {
         title: "Full-Stack Engineering",
-        desc: "End-to-end apps with React, Next.js, TypeScript, Node.js, and FastAPI."
+        desc: "End-to-end apps with React, Next.js, TypeScript, Node.js, Express, Java, and FastAPI."
       },
       {
-        title: "Applied AI & ML",
-        desc: "RAG chatbots, vector search, XGBoost models, SHAP explainability, and CV."
+        title: "Applied AI & Security",
+        desc: "RAG chatbots, pgvector search, XGBoost, SHAP, CV, auth, and phishing detection."
       },
       {
-        title: "Product & UI Craft",
-        desc: "Clean layouts, clear typography, accessibility, and responsive interfaces."
+        title: "Open Source & Community",
+        desc: "Managing 70,000+ developers and running open-source events at GSSoC."
       }
     ]
   }
