@@ -2731,6 +2731,14 @@ button {
     transition: right var(--transition-base), visibility 0s linear 0s;
   }
 
+  .shadow-stage--compact {
+    padding-bottom: 0;
+  }
+
+  .shadow-compact-worlds {
+    display: none;
+  }
+
   .shadow-stage--compact .shadow-sticky {
     min-height: 580px;
     padding: 44px 0 28px;
