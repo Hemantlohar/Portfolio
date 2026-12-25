@@ -16,15 +16,26 @@ function ScrollManager() {
   useEffect(() => {
     if (hash) {
       const targetId = hash.slice(1);
-      if (scrollToSection(targetId)) {
-        return undefined;
-      }
+      const scrollNow = (instant = false) => {
+        const el = document.getElementById(targetId);
+        if (!el) return false;
+        if (instant) {
+          const marginTop = parseFloat(window.getComputedStyle(el).scrollMarginTop) || 0;
+          const y = el.getBoundingClientRect().top + window.scrollY - marginTop;
+          window.scrollTo({ top: Math.max(0, y), left: 0, behavior: 'auto' });
+        } else {
+          scrollToSection(targetId);
+        }
+        return true;
+      };
 
-      // Retry briefly when navigating from a case-study route back to /#section
-      const frame = requestAnimationFrame(() => {
-        scrollToSection(targetId);
-      });
-      return () => cancelAnimationFrame(frame);
+      const frame = requestAnimationFrame(() => scrollNow(true));
+      // Re-align once after fonts/hero canvas settle on cold hash loads
+      const settleTimer = window.setTimeout(() => scrollNow(true), 220);
+      return () => {
+        cancelAnimationFrame(frame);
+        window.clearTimeout(settleTimer);
+      };
     }
 
     window.scrollTo({ top: 0, left: 0, behavior: getScrollBehavior() });
