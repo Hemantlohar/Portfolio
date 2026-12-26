@@ -5,7 +5,7 @@ import ProjectShowcaseCover from '../ProjectShowcaseCover';
 import { ArrowLeftIcon, ArrowRightIcon, ExternalLinkIcon, GitHubIcon } from '../Icons';
 
 const STEP_VH = 0.92;
-const ENTRY_OFFSET = 0.36;
+const HOLD_RATIO = 0.08;
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
@@ -47,8 +47,10 @@ export default function ProjectsSection() {
   const mobileTrackRef = useRef(null);
 
   const animRef = useRef({
-    target: -ENTRY_OFFSET,
-    current: -ENTRY_OFFSET,
+    target: 0,
+    current: 0,
+    revealTarget: 1,
+    reveal: 1,
     rafId: 0,
     activeIdx: 0,
     width: 1280,
@@ -75,7 +77,7 @@ export default function ProjectsSection() {
 
   const count = filteredProjects.length;
   const maxFloat = Math.max(0, count - 1);
-  const trackVh = compactMode ? 'auto' : `${Math.round(100 + (count - 1 + ENTRY_OFFSET) * STEP_VH * 100)}vh`;
+  const trackVh = compactMode ? 'auto' : `${Math.round(100 + Math.max(0.6, count - 1) * STEP_VH * 100)}vh`;
 
   useEffect(() => {
     const mobileMQ = window.matchMedia('(max-width: 860px)');
@@ -99,7 +101,7 @@ export default function ProjectsSection() {
   }, []);
 
   const applyFrame = useCallback(
-    (floatPos) => {
+    (floatPos, reveal = 1) => {
       const vw = animRef.current.width || window.innerWidth || 1440;
       // Scale concave gallery cylinder radius smoothly to viewport width
       const scaleFactor = clamp(vw / 1440, 0.68, 1.2);
@@ -107,6 +109,8 @@ export default function ProjectsSection() {
       const baseZ = -340 * scaleFactor;
       const persp = 900 * scaleFactor;
       const angleStep = 0.6; // ~34.4deg between adjacent project bays with clean gap
+      const easedReveal = 1 - Math.pow(1 - clamp(reveal, 0, 1), 3);
+      const depthZ = -(1 - easedReveal) * 760 * scaleFactor;
 
       for (let i = 0; i < count; i += 1) {
         const slide = slideRefs.current[i];
@@ -128,9 +132,12 @@ export default function ProjectsSection() {
         const theta = rel * angleStep;
         const clampedTheta = clamp(theta, -0.92, 0.92);
         const x = Math.sin(clampedTheta) * radius;
-        const z = (1 - Math.cos(clampedTheta)) * radius + baseZ;
+        const extraZ = i === 0 ? depthZ : 0;
+        const z = (1 - Math.cos(clampedTheta)) * radius + baseZ + extraZ;
         const rotateYDeg = (-clampedTheta * 180) / Math.PI;
-        const slideOpacity = clamp(1.28 - abs * 0.56, 0.14, 1);
+        const baseOpacity = clamp(1.28 - abs * 0.56, 0.14, 1);
+        const revealAlpha = i === 0 ? 0.08 + easedReveal * 0.92 : Math.pow(easedReveal, 2.2);
+        const slideOpacity = baseOpacity * revealAlpha;
 
         slide.style.transform = `perspective(${persp.toFixed(0)}px) translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${rotateYDeg.toFixed(2)}deg)`;
         slide.style.opacity = slideOpacity.toFixed(3);
@@ -153,23 +160,29 @@ export default function ProjectsSection() {
           metaEl.style.opacity = metaOpacity.toFixed(3);
         }
 
-        // Dim side-wall cards gently for true studio lighting falloff
+        // Dim side-wall cards gently & soften focus while emerging from behind
         if (cardEl) {
           const brightness = clamp(1.05 - abs * 0.28, 0.64, 1);
-          cardEl.style.filter = abs < 0.04 ? 'none' : `brightness(${brightness.toFixed(3)})`;
+          const blurPx = i === 0 ? (1 - easedReveal) * 4.5 : 0;
+          if (abs < 0.04 && blurPx < 0.12) {
+            cardEl.style.filter = 'none';
+          } else if (blurPx >= 0.12) {
+            cardEl.style.filter = `brightness(${brightness.toFixed(3)}) blur(${blurPx.toFixed(2)}px)`;
+          } else {
+            cardEl.style.filter = `brightness(${brightness.toFixed(3)})`;
+          }
         }
       }
 
-      const normProgress =
-        maxFloat + ENTRY_OFFSET > 0
-          ? clamp((floatPos + ENTRY_OFFSET) / (maxFloat + ENTRY_OFFSET), 0, 1)
-          : 1;
+      const normProgress = maxFloat > 0 ? clamp(floatPos / maxFloat, 0, 1) : 1;
 
       if (progressBarRef.current) {
         progressBarRef.current.style.transform = `scaleX(${normProgress.toFixed(4)})`;
       }
       if (hintRef.current) {
-        hintRef.current.style.opacity = String(clamp(1 - normProgress * 3.2, 0, 1).toFixed(2));
+        hintRef.current.style.opacity = String(
+          clamp(easedReveal * (1 - normProgress * 3.4), 0, 1).toFixed(2)
+        );
       }
 
       const nearest = clamp(Math.round(floatPos), 0, maxFloat);
@@ -199,21 +212,39 @@ export default function ProjectsSection() {
 
     const readScrollTarget = () => {
       const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
       const scrollable = Math.max(1, section.offsetHeight - sticky.offsetHeight);
+
+      if (rect.top > 0) {
+        // Approach zone: fade & move project 01 forward from behind the screen
+        const startY = vh * 0.85;
+        state.revealTarget = clamp((startY - rect.top) / startY, 0, 1);
+        state.target = 0;
+        return;
+      }
+
+      state.revealTarget = 1;
       const passed = clamp(-rect.top, 0, scrollable);
       const norm = passed / scrollable;
-      state.target = -ENTRY_OFFSET + norm * (maxFloat + ENTRY_OFFSET);
+      if (maxFloat <= 0) {
+        state.target = 0;
+      } else {
+        state.target = clamp((norm - HOLD_RATIO) / (1 - HOLD_RATIO), 0, 1) * maxFloat;
+      }
     };
 
     const tick = () => {
       const diff = state.target - state.current;
-      if (Math.abs(diff) > 0.0009) {
+      const revealDiff = state.revealTarget - state.reveal;
+      if (Math.abs(diff) > 0.0009 || Math.abs(revealDiff) > 0.0015) {
         state.current += diff * 0.12;
-        applyFrame(state.current);
+        state.reveal += revealDiff * 0.14;
+        applyFrame(state.current, state.reveal);
         state.rafId = requestAnimationFrame(tick);
       } else {
         state.current = state.target;
-        applyFrame(state.current);
+        state.reveal = state.revealTarget;
+        applyFrame(state.current, state.reveal);
         state.rafId = 0;
       }
     };
@@ -232,13 +263,14 @@ export default function ProjectsSection() {
     const onResize = () => {
       measure();
       readScrollTarget();
-      applyFrame(state.current);
+      applyFrame(state.current, state.reveal);
     };
 
     measure();
     readScrollTarget();
     state.current = state.target;
-    applyFrame(state.current);
+    state.reveal = state.revealTarget;
+    applyFrame(state.current, state.reveal);
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
@@ -274,9 +306,9 @@ export default function ProjectsSection() {
       const sectionTop = window.scrollY + section.getBoundingClientRect().top;
       const scrollable = Math.max(1, section.offsetHeight - sticky.offsetHeight);
       const norm =
-        maxFloat + ENTRY_OFFSET > 0
-          ? clamp((targetIdx + ENTRY_OFFSET) / (maxFloat + ENTRY_OFFSET), 0, 1)
-          : 0;
+        maxFloat <= 0 || targetIdx === 0
+          ? 0
+          : HOLD_RATIO + (targetIdx / maxFloat) * (1 - HOLD_RATIO);
       window.scrollTo({
         top: sectionTop + norm * scrollable,
         behavior: 'smooth',
@@ -289,8 +321,10 @@ export default function ProjectsSection() {
     setSelectedCategory(cat);
     setActiveIndex(0);
     animRef.current.activeIdx = 0;
-    animRef.current.target = -ENTRY_OFFSET;
-    animRef.current.current = -ENTRY_OFFSET;
+    animRef.current.target = 0;
+    animRef.current.current = 0;
+    animRef.current.revealTarget = 1;
+    animRef.current.reveal = 1;
 
     if (compactMode && mobileTrackRef.current) {
       mobileTrackRef.current.scrollTo({ left: 0, behavior: 'smooth' });
