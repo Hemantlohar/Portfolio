@@ -7,8 +7,8 @@ const VERTEX_SHADER = `
   }
 `;
 
-// Real-time raymarched liquid chrome twisted Mobius ribbon.
-// GLSL ES 1.00 compatible (WebGL1) with studio softbox chrome reflections.
+// Real-time raymarched bright liquid chrome twisted Mobius ribbon.
+// GLSL ES 1.00 compatible (WebGL1) with high-key studio softbox reflections.
 const FRAGMENT_SHADER = `
   #ifdef GL_FRAGMENT_PRECISION_HIGH
     precision highp float;
@@ -19,6 +19,8 @@ const FRAGMENT_SHADER = `
   uniform vec2 uResolution;
   uniform float uTime;
   uniform vec2 uPointer;
+  uniform float uFocus;
+  uniform vec3 uAccent;
 
   float sdRoundBox2D(vec2 p, vec2 b, float r) {
     vec2 q = abs(p) - b + vec2(r);
@@ -32,29 +34,29 @@ const FRAGMENT_SHADER = `
   }
 
   float mapSculpture(vec3 p) {
-    // Gentle luxury floating tilt + subtle pointer response.
-    p.xz = rot2(uTime * 0.20 + uPointer.x * 0.55) * p.xz;
-    p.yz = rot2(0.42 + sin(uTime * 0.27) * 0.14 + uPointer.y * 0.36) * p.yz;
-    p.xy = rot2(sin(uTime * 0.18) * 0.10) * p.xy;
+    // Gentle luxury floating tilt + pointer & active-row choreography.
+    p.xz = rot2(uTime * 0.22 + uPointer.x * 0.58 + uFocus * 0.62) * p.xz;
+    p.yz = rot2(0.40 + sin(uTime * 0.26) * 0.14 + uPointer.y * 0.36 + uFocus * 0.16) * p.yz;
+    p.xy = rot2(sin(uTime * 0.18 + uFocus * 0.4) * 0.11) * p.xy;
 
     // Slight organic flow along the ribbon perimeter.
     float angle = atan(p.z, p.x);
-    float majorR = 0.96 + 0.13 * sin(angle * 3.0 + uTime * 0.55);
-    float waveY = 0.25 * sin(angle * 2.0 - uTime * 0.48);
+    float majorR = 0.96 + 0.13 * sin(angle * 3.0 + uTime * 0.55 + uFocus * 0.7);
+    float waveY = 0.25 * sin(angle * 2.0 - uTime * 0.48 + uFocus * 0.45);
 
     float radial = length(p.xz) - majorR;
     float vertical = p.y - waveY;
 
     // Continuous 1.5-turn Mobius twist producing sleek sculptural folds.
-    float twist = angle * 1.5 + uTime * 0.36 + 0.30 * sin(angle * 2.0 - uTime * 0.32);
+    float twist = angle * 1.5 + uTime * 0.38 + uFocus * 0.52 + 0.28 * sin(angle * 2.0 - uTime * 0.32);
     vec2 cross = rot2(twist) * vec2(radial, vertical);
 
     // Subtle organic breathing along ribbon width & thickness.
-    float ribbonW = 0.26 + 0.075 * cos(angle * 2.0 + uTime * 0.40);
-    float ribbonT = 0.056 + 0.014 * sin(angle * 3.0 - uTime * 0.35);
+    float ribbonW = 0.27 + 0.075 * cos(angle * 2.0 + uTime * 0.40);
+    float ribbonT = 0.058 + 0.015 * sin(angle * 3.0 - uTime * 0.35);
 
     // Safe Lipschitz factor prevents ray overshoot along curved twist folds.
-    return sdRoundBox2D(cross, vec2(ribbonW, ribbonT), 0.046) * 0.56;
+    return sdRoundBox2D(cross, vec2(ribbonW, ribbonT), 0.048) * 0.56;
   }
 
   vec3 calcNormal(vec3 p) {
@@ -74,41 +76,41 @@ const FRAGMENT_SHADER = `
       float h = 0.04 + 0.10 * float(i);
       float d = mapSculpture(p + n * h);
       occ += (h - d) * sca;
-      sca *= 0.65;
+      sca *= 0.62;
     }
-    return clamp(1.0 - 1.35 * occ, 0.25, 1.0);
+    return clamp(1.0 - 1.1 * occ, 0.38, 1.0);
   }
 
-  // Procedural luxury darkroom studio softboxes for liquid mercury reflections.
-  vec3 studioChromeEnv(vec3 r) {
-    // Deep velvet obsidian base.
-    vec3 col = vec3(0.025, 0.035, 0.062);
+  // High-key darkroom studio softboxes for bright liquid silver/mercury reflections.
+  vec3 studioChromeEnv(vec3 r, vec3 accent) {
+    // Cool brushed-silver base (reads clearly against #000).
+    vec3 col = vec3(0.09, 0.11, 0.15);
 
-    // Curved overhead key softbox (primary crisp white chrome band).
-    float keyBand = smoothstep(0.32, 0.92, r.y * 0.85 + r.x * 0.38);
-    float keyCore = smoothstep(0.76, 0.985, r.y * 0.82 + r.x * 0.45);
-    col += vec3(0.84, 0.89, 0.97) * keyBand * 0.72;
-    col += vec3(1.00, 1.00, 1.00) * keyCore * 0.95;
+    // Broad overhead studio softbox (primary liquid silver wrap).
+    float keyBand = smoothstep(0.05, 0.86, r.y * 0.86 + r.x * 0.34);
+    float keyCore = smoothstep(0.62, 0.96, r.y * 0.84 + r.x * 0.42);
+    col += vec3(0.92, 0.95, 1.00) * keyBand * 1.18;
+    col += vec3(1.00, 1.00, 1.00) * keyCore * 1.25;
 
-    // Razor horizontal horizon reflector strip (automotive chrome banding).
-    float hz = (r.y + 0.08 + 0.16 * sin(r.x * 2.4)) * 7.2;
+    // Crisp automotive horizon chrome band sweeping around the twist.
+    float hz = (r.y + 0.06 + 0.18 * sin(r.x * 2.3)) * 5.2;
     float horizon = exp(-(hz * hz));
-    col += vec3(0.88, 0.93, 1.00) * horizon * 0.82;
+    col += vec3(0.94, 0.97, 1.00) * horizon * 1.12;
 
-    // Fine secondary overhead strip.
-    float st = (r.y - 0.56) * 9.5;
-    float strip = exp(-(st * st)) * smoothstep(-0.3, 0.7, -r.x);
-    col += vec3(0.95, 0.98, 1.00) * strip * 0.75;
+    // Secondary crisp silver edge strip on the lower curve.
+    float st = (r.y + 0.48) * 7.2;
+    float strip = exp(-(st * st)) * smoothstep(-0.6, 0.8, r.x + 0.25);
+    col += mix(vec3(0.86, 0.91, 1.00), accent, 0.35) * strip * 0.85;
 
-    // Deep obsidian negative-fill band between highlights for strong metal contrast.
-    float dv = (r.y - 0.18 - 0.12 * r.x) * 6.5;
+    // Controlled negative-fill groove so bright metal keeps deep sculptural contrast.
+    float dv = (r.y - 0.18 - 0.12 * r.x) * 7.4;
     float darkValley = exp(-(dv * dv));
-    col *= 1.0 - darkValley * 0.62;
+    col *= 1.0 - darkValley * 0.56;
 
-    // Restrained electric-blue studio bounce matching portfolio palette.
-    float blueBounce = smoothstep(0.15, 0.95, -r.y * 0.65 - r.x * 0.55);
-    float blueRim = smoothstep(0.10, 0.85, r.x * 0.72 - r.y * 0.32);
-    col += vec3(0.37, 0.60, 1.00) * (blueBounce * 0.46 + blueRim * 0.34);
+    // Active category chromatic rim bounce.
+    float bounce = smoothstep(-0.05, 0.92, -r.y * 0.62 - r.x * 0.52);
+    float rim = smoothstep(0.02, 0.86, r.x * 0.78 - r.y * 0.26);
+    col += accent * (bounce * 0.64 + rim * 0.48);
 
     return col;
   }
@@ -116,8 +118,8 @@ const FRAGMENT_SHADER = `
   void main() {
     vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution.xy) / min(uResolution.x, uResolution.y);
 
-    vec3 ro = vec3(0.0, 0.05, 4.30);
-    vec3 rd = normalize(vec3(uv, -1.40));
+    vec3 ro = vec3(0.0, 0.05, 4.18);
+    vec3 rd = normalize(vec3(uv, -1.42));
 
     float t = 0.0;
     float hit = 0.0;
@@ -145,34 +147,34 @@ const FRAGMENT_SHADER = `
     vec3 v = -rd;
     vec3 refl = reflect(rd, n);
     float ndv = max(dot(n, v), 0.0);
-    float fresnel = pow(1.0 - ndv, 3.2);
+    float fresnel = pow(1.0 - ndv, 2.7);
     float ao = calcAO(p, n);
 
-    // Subtle chromatic dispersion across grazing liquid-metal reflections.
-    vec3 reflR = normalize(refl + vec3(0.018, 0.008, 0.0));
-    vec3 reflB = normalize(refl - vec3(0.018, 0.010, 0.0));
+    // Subtle chromatic dispersion across grazing liquid-metal edges.
+    vec3 reflR = normalize(refl + vec3(0.020, 0.008, 0.0));
+    vec3 reflB = normalize(refl - vec3(0.020, 0.010, 0.0));
     vec3 envCol = vec3(
-      studioChromeEnv(reflR).r,
-      studioChromeEnv(refl).g,
-      studioChromeEnv(reflB).b
+      studioChromeEnv(reflR, uAccent).r,
+      studioChromeEnv(refl, uAccent).g,
+      studioChromeEnv(reflB, uAccent).b
     );
 
-    // Crisp dual specular lights for sculpted luxury gleam.
-    vec3 l1 = normalize(vec3(0.65, 0.85, 0.72));
-    vec3 l2 = normalize(vec3(-0.78, -0.35, 0.55));
-    float spec1 = pow(max(dot(reflect(-l1, n), v), 0.0), 52.0);
-    float spec2 = pow(max(dot(reflect(-l2, n), v), 0.0), 28.0);
+    // Crisp dual specular lights for gleaming mercury peaks.
+    vec3 l1 = normalize(vec3(0.62, 0.86, 0.72));
+    vec3 l2 = normalize(vec3(-0.78, -0.32, 0.55));
+    float spec1 = pow(max(dot(reflect(-l1, n), v), 0.0), 44.0);
+    float spec2 = pow(max(dot(reflect(-l2, n), v), 0.0), 24.0);
 
-    vec3 color = envCol * (0.42 + 0.85 * fresnel) * ao;
-    color += vec3(1.00, 1.00, 1.00) * spec1 * 0.92;
-    color += vec3(0.45, 0.68, 1.00) * spec2 * 0.42;
+    vec3 color = envCol * (0.64 + 0.72 * fresnel) * ao;
+    color += vec3(1.00, 1.00, 1.00) * spec1 * 1.15;
+    color += uAccent * spec2 * 0.58;
 
-    // Luminous silver-blue Fresnel rim tracing every curved fold.
-    color += vec3(0.76, 0.87, 1.00) * pow(1.0 - ndv, 4.4) * 0.55;
+    // Bright silver-tinted Fresnel rim tracing every curved fold.
+    color += mix(vec3(0.88, 0.93, 1.00), uAccent, 0.35) * pow(1.0 - ndv, 3.8) * 0.78;
 
-    // Gentle filmic tone curve keeps highlights silky without clipping harsh.
-    color = color / (color + vec3(0.95));
-    color = pow(max(color, 0.0), vec3(0.92));
+    // Filmic tone curve preserves bright chrome sheen without clipping muddy.
+    color = color / (color + vec3(0.72));
+    color = pow(max(color, 0.0), vec3(0.86));
 
     gl_FragColor = vec4(color, 1.0);
   }
@@ -190,12 +192,15 @@ function compileShader(gl, type, source) {
   return shader;
 }
 
-function drawCanvasFallback(ctx, width, height, time, px, py) {
+function drawCanvasFallback(ctx, width, height, time, px, py, focus, accent) {
   ctx.clearRect(0, 0, width, height);
   const cx = width * 0.5;
   const cy = height * 0.5;
   const scale = Math.min(width, height) * 0.31;
   const segments = 150;
+  const r = Math.round(accent[0] * 255);
+  const g = Math.round(accent[1] * 255);
+  const b = Math.round(accent[2] * 255);
 
   ctx.save();
   ctx.translate(cx, cy);
@@ -204,23 +209,23 @@ function drawCanvasFallback(ctx, width, height, time, px, py) {
     for (let i = 0; i < segments; i += 1) {
       const a0 = (i / segments) * Math.PI * 2;
       const a1 = ((i + 1.25) / segments) * Math.PI * 2;
-      const zMid = Math.sin(a0 + time * 0.22 + px * 0.5);
+      const zMid = Math.sin(a0 + time * 0.22 + px * 0.5 + focus * 0.5);
       if (pass === 0 && zMid > 0) continue;
       if (pass === 1 && zMid <= 0) continue;
 
-      const x0 = Math.cos(a0 + time * 0.22) * scale * 1.18;
+      const x0 = Math.cos(a0 + time * 0.22 + focus * 0.4) * scale * 1.18;
       const y0 = Math.sin(a0 * 2 - time * 0.4) * scale * 0.38 + py * 14;
-      const x1 = Math.cos(a1 + time * 0.22) * scale * 1.18;
+      const x1 = Math.cos(a1 + time * 0.22 + focus * 0.4) * scale * 1.18;
       const y1 = Math.sin(a1 * 2 - time * 0.4) * scale * 0.38 + py * 14;
 
-      const twist = Math.cos(a0 * 1.5 + time * 0.36);
+      const twist = Math.cos(a0 * 1.5 + time * 0.36 + focus * 0.4);
       const thickness = 8 + Math.abs(twist) * 26;
       const sheen = 0.5 + 0.5 * Math.sin(a0 * 2.5 + time * 0.8 + px);
 
       ctx.strokeStyle =
-        sheen > 0.72
-          ? `rgba(240, 246, 255, ${0.55 + sheen * 0.4})`
-          : `rgba(95, 145, 225, ${0.22 + sheen * 0.38})`;
+        sheen > 0.65
+          ? `rgba(244, 248, 255, ${0.65 + sheen * 0.32})`
+          : `rgba(${r}, ${g}, ${b}, ${0.32 + sheen * 0.45})`;
       ctx.lineWidth = thickness;
       ctx.lineCap = 'round';
       ctx.beginPath();
@@ -233,9 +238,21 @@ function drawCanvasFallback(ctx, width, height, time, px, py) {
   ctx.restore();
 }
 
-export default function LiquidMetalSculpture() {
+export default function LiquidMetalSculpture({
+  focusIndex = 0,
+  accentColor = [0.37, 0.60, 1.0],
+}) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
+  const targetRef = useRef({
+    focus: focusIndex,
+    accent: accentColor,
+  });
+
+  useEffect(() => {
+    targetRef.current.focus = focusIndex;
+    targetRef.current.accent = accentColor;
+  }, [focusIndex, accentColor]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -248,6 +265,10 @@ export default function LiquidMetalSculpture() {
     let rafId = 0;
 
     const pointer = { tx: 0, ty: 0, x: 0, y: 0 };
+    const mood = {
+      focus: targetRef.current.focus,
+      accent: [...targetRef.current.accent],
+    };
     const startTime = performance.now();
 
     const gl =
@@ -259,6 +280,8 @@ export default function LiquidMetalSculpture() {
     let uResolution = null;
     let uTime = null;
     let uPointer = null;
+    let uFocus = null;
+    let uAccent = null;
     let useWebGL = false;
     let fallbackCtx = null;
 
@@ -292,6 +315,8 @@ export default function LiquidMetalSculpture() {
           uResolution = gl.getUniformLocation(program, 'uResolution');
           uTime = gl.getUniformLocation(program, 'uTime');
           uPointer = gl.getUniformLocation(program, 'uPointer');
+          uFocus = gl.getUniformLocation(program, 'uFocus');
+          uAccent = gl.getUniformLocation(program, 'uAccent');
           gl.clearColor(0, 0, 0, 0);
         }
       }
@@ -303,7 +328,7 @@ export default function LiquidMetalSculpture() {
 
     const resize = () => {
       const rect = wrap.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
       const w = Math.max(1, Math.round(rect.width * dpr));
       const h = Math.max(1, Math.round(rect.height * dpr));
       if (canvas.width !== w || canvas.height !== h) {
@@ -322,11 +347,18 @@ export default function LiquidMetalSculpture() {
       pointer.x += (pointer.tx - pointer.x) * smooth;
       pointer.y += (pointer.ty - pointer.y) * smooth;
 
+      mood.focus += (targetRef.current.focus - mood.focus) * smooth;
+      mood.accent[0] += (targetRef.current.accent[0] - mood.accent[0]) * smooth;
+      mood.accent[1] += (targetRef.current.accent[1] - mood.accent[1]) * smooth;
+      mood.accent[2] += (targetRef.current.accent[2] - mood.accent[2]) * smooth;
+
       if (useWebGL) {
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.uniform2f(uResolution, canvas.width, canvas.height);
         gl.uniform1f(uTime, elapsed);
         gl.uniform2f(uPointer, pointer.x, pointer.y);
+        gl.uniform1f(uFocus, mood.focus);
+        gl.uniform3f(uAccent, mood.accent[0], mood.accent[1], mood.accent[2]);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       } else if (fallbackCtx) {
         drawCanvasFallback(
@@ -335,7 +367,9 @@ export default function LiquidMetalSculpture() {
           canvas.height,
           elapsed,
           pointer.x,
-          pointer.y
+          pointer.y,
+          mood.focus,
+          mood.accent
         );
       }
     };
@@ -392,7 +426,7 @@ export default function LiquidMetalSculpture() {
     );
     observer.observe(wrap);
 
-    const hostSection = wrap.closest('.skills-section') || wrap;
+    const hostSection = wrap.closest('.skills-band, .skills-section') || wrap;
     hostSection.addEventListener('pointermove', handlePointerMove, { passive: true });
     hostSection.addEventListener('pointerleave', handlePointerLeave);
     window.addEventListener('resize', handleResize);
@@ -418,9 +452,18 @@ export default function LiquidMetalSculpture() {
     };
   }, []);
 
+  const glowRgb = `${Math.round(accentColor[0] * 255)}, ${Math.round(
+    accentColor[1] * 255
+  )}, ${Math.round(accentColor[2] * 255)}`;
+
   return (
     <div ref={wrapRef} className="liquid-metal-wrap" aria-hidden="true">
-      <div className="liquid-metal-halo" />
+      <div
+        className="liquid-metal-halo"
+        style={{
+          background: `radial-gradient(circle at 52% 48%, rgba(${glowRgb}, 0.24), transparent 58%), radial-gradient(circle at 42% 36%, rgba(255, 255, 255, 0.10), transparent 46%)`,
+        }}
+      />
       <canvas ref={canvasRef} className="liquid-metal-canvas" />
     </div>
   );
